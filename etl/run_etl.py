@@ -22,9 +22,9 @@ from geocode import Geocoder
 from lattes_parser import parse_lattes_pdf
 from openalex_enrich import OpenAlexEnricher
 
-DEFAULT_DATA_DIR = Path(
-    "/Users/macbookpro/Documents/POSDOC - MAC/DATA BASE UEA"
-)
+# PDFs do Lattes. No Mac ficavam em POSDOC - MAC/DATA BASE UEA; o layout atual (ver
+# MATCHING/demo_pipeline.py) é PROJETOS DASHBOARDS/DATA BASE UEA/LATTES. Use --data-dir se for outro.
+DEFAULT_DATA_DIR = Path(__file__).resolve().parents[3] / "DATA BASE UEA" / "LATTES"
 REPORT_PATH = Path(__file__).resolve().parent.parent / "output" / "etl_report.json"
 YEARS_BACK = 5
 

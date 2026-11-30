@@ -17,10 +17,8 @@ from pathlib import Path
 
 import openpyxl
 
-XLSX_PATH = Path(
-    "/Users/macbookpro/Documents/POSDOC - MAC/PROJETOS DASHBOARDS/DATA BASE UEA/"
-    "NOTAS PPG/Conceitos PPGs - UEA.xlsx"
-)
+XLSX_PATH = (Path(__file__).resolve().parents[3] / "DATA BASE UEA" / "NOTAS PPG"
+             / "Conceitos PPGs - UEA.xlsx")
 OUT_PATH = Path(__file__).resolve().parent.parent / "data" / "capes_notas.json"
 
 # sigla extraída da planilha -> código usado em researchers[].programas

@@ -25,6 +25,16 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import db
 from germany_match import GENERIC_KEYWORDS_STOPLIST, GermanyMatcher, aggregate_candidates_for_researcher
 
+
+def _venv_python(pasta: Path) -> Path:
+    """Python do .venv de `pasta` (Mac/Linux: bin/python; Windows: Scripts/python.exe).
+    Sem venv próprio, usa o Python atual (ambiente único em UEA/.venv)."""
+    for rel in ("bin/python", "Scripts/python.exe"):
+        if (pasta / ".venv" / rel).exists():
+            return pasta / ".venv" / rel
+    return Path(sys.executable)
+
+
 YEARS_BACK = 5
 TOP_KEYWORDS_PER_RESEARCHER = 8
 TOP_MATCHES_PER_RESEARCHER = 8
@@ -44,7 +54,7 @@ def rerank_semantico_em_lote(pesquisadores: list[dict], top_n: int) -> list[list
     if not pesquisadores:
         return []
     raiz = _raiz_projetos_dashboards(Path(__file__).resolve())
-    matching_python = raiz / "MATCHING" / ".venv" / "bin" / "python"
+    matching_python = _venv_python(raiz / "MATCHING")
     rerank_script = raiz / "MATCHING" / "rerank.py"
 
     with tempfile.TemporaryDirectory() as tmp:

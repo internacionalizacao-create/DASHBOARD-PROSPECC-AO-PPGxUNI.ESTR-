@@ -36,15 +36,25 @@ import urllib.request
 from datetime import date
 from pathlib import Path
 
+
+def _venv_python(pasta: Path) -> Path:
+    """Python do .venv de `pasta` (Mac/Linux: bin/python; Windows: Scripts/python.exe).
+    Sem venv próprio, usa o Python atual (ambiente único em UEA/.venv)."""
+    for rel in ("bin/python", "Scripts/python.exe"):
+        if (pasta / ".venv" / rel).exists():
+            return pasta / ".venv" / rel
+    return Path(sys.executable)
+
+
 REPO_ROOT = Path(__file__).resolve().parent.parent  # .../DASHBOARD PROSPECÇAO PPGxUNI.ESTR
 DASHBOARDS_ROOT = REPO_ROOT.parents[1]  # .../PROJETOS DASHBOARDS
 
 PPGS_LINHAS_PATH = DASHBOARDS_ROOT / "DATA BASE UEA" / "PPGS_LINHAS" / "output" / "ppgs_linhas.json"
 OUTPUT_PATH = REPO_ROOT / "output" / "linha_matches.json"
 
-PADRONIZACAO_PY = DASHBOARDS_ROOT / "PADRONIZAÇAO" / ".venv" / "bin" / "python"
+PADRONIZACAO_PY = _venv_python(DASHBOARDS_ROOT / "PADRONIZAÇAO")
 PADRONIZACAO_SCRIPT = DASHBOARDS_ROOT / "PADRONIZAÇAO" / "padronizar.py"
-MATCHING_PY = DASHBOARDS_ROOT / "MATCHING" / ".venv" / "bin" / "python"
+MATCHING_PY = _venv_python(DASHBOARDS_ROOT / "MATCHING")
 RERANK_SCRIPT = DASHBOARDS_ROOT / "MATCHING" / "rerank.py"
 
 OPENALEX_URL = "https://api.openalex.org/works"
@@ -104,11 +114,11 @@ FONTES = [
     {"id": "DZA", "pais": "Argélia", "country_code": None, "institution_id": "I192268740",
      "cache": DASHBOARDS_ROOT / "WEBSCRAPING" / "ARGELIA" / "cache" / "ualger_match_cache.json"},
     {"id": "MOZ", "pais": "Moçambique", "country_code": None, "institution_id": "I16904388",
-     "cache": DASHBOARDS_ROOT / "WEBSCRAPING" / "MOÇAMBIQUE " / "cache" / "uem_match_cache.json"},
+     "cache": DASHBOARDS_ROOT / "WEBSCRAPING" / "MOÇAMBIQUE" / "cache" / "uem_match_cache.json"},
     {"id": "ZAF-UJ", "pais": "África do Sul", "country_code": None, "institution_id": "I24027795",
      "cache": DASHBOARDS_ROOT / "WEBSCRAPING" / "ÁFRICA DO SUL" / "cache" / "uj_match_cache.json"},
     {"id": "ZAF-SUN", "pais": "África do Sul", "country_code": None, "institution_id": "I26092322",
-     "cache": DASHBOARDS_ROOT / "WEBSCRAPING" / "ÁFRICA DO SUL" / "Universidade de Stellenbosch " / "cache" / "stellenbosch_match_cache.json"},
+     "cache": DASHBOARDS_ROOT / "WEBSCRAPING" / "ÁFRICA DO SUL" / "Universidade de Stellenbosch" / "cache" / "stellenbosch_match_cache.json"},
     {"id": "AGO", "pais": "Angola", "country_code": None, "institution_id": "I4210120595",
      "cache": DASHBOARDS_ROOT / "WEBSCRAPING" / "ANGOLA" / "Universidade Katyavala Bwila" / "cache" / "katyavala_match_cache.json"},
     {"id": "GBR-BHM", "pais": "Reino Unido", "country_code": None, "institution_id": "I79619799",
