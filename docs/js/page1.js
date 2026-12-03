@@ -69,23 +69,31 @@
       );
       if (!stillValid) filters.instituicao = "";
     }
-    syncURL(); render();
+    syncURL(); replayIntroAnim(); render();
   });
-  d3.select("#filter-ods-inst").on("change", function () { filters.instituicao = this.value; syncURL(); render(); });
+  d3.select("#filter-ods-inst").on("change", function () { filters.instituicao = this.value; syncURL(); replayIntroAnim(); render(); });
   d3.select("#prof-search").property("value", profSearchText).on("input", debounce(function (ev) {
     profSearchText = ev.target.value;
     renderProfessorList();
   }, 120));
-  d3.select("#filter-nivel").on("change", function () { filters.nivel = this.value; syncURL(); render(); });
-  d3.select("#filter-modalidade").on("change", function () { filters.modalidade = this.value; syncURL(); render(); });
-  d3.select("#filter-situacao").on("change", function () { filters.situacao = this.value; syncURL(); render(); });
-  d3.select("#filter-conceito").on("change", function () { filters.conceito = this.value; syncURL(); render(); });
+  d3.select("#filter-nivel").on("change", function () { filters.nivel = this.value; syncURL(); replayIntroAnim(); render(); });
+  d3.select("#filter-modalidade").on("change", function () { filters.modalidade = this.value; syncURL(); replayIntroAnim(); render(); });
+  d3.select("#filter-situacao").on("change", function () { filters.situacao = this.value; syncURL(); replayIntroAnim(); render(); });
+  d3.select("#filter-conceito").on("change", function () { filters.conceito = this.value; syncURL(); replayIntroAnim(); render(); });
 
   d3.select("#btn-clear-filters").on("click", clearAllFilters);
+  // filtro de força da conexão (topo do Sankey): ignora relações fracas
+  d3.selectAll("#forca-filter button").on("click", function () {
+    const v = this.dataset.forca || "";
+    if (v === (filters.forca || "")) return;
+    filters.forca = v;
+    syncURL(); replayIntroAnim(); render();
+  });
+
   function clearAllFilters() {
     filters = {
       ppgs: new Set(), linhaIds: new Set(), pais: "", instituicao: "", professorId: null, q: "",
-      nivel: "", modalidade: "", situacao: "", conceito: "",
+      nivel: "", modalidade: "", situacao: "", conceito: "", forca: "",
     };
     profSearchText = "";
     d3.select("#prof-search").property("value", "");
@@ -94,7 +102,7 @@
     populateSelect("#filter-modalidade", capesOpcoes.modalidades, "");
     populateSelect("#filter-situacao", capesOpcoes.situacoes, "");
     populateSelect("#filter-conceito", capesOpcoes.conceitos.map(String), "");
-    syncURL(); render();
+    syncURL(); replayIntroAnim(); render();
   }
   d3.select("#btn-report").on("click", () => {
     generateProspectingReport({
@@ -125,11 +133,11 @@
         if (!linha || !codigosAtivos.has(linha.ppg_codigo)) filters.linhaIds.delete(id);
       }
     }
-    syncURL(); render();
+    syncURL(); replayIntroAnim(); render();
   }
   function toggleLinha(linhaId) {
     filters.linhaIds.has(linhaId) ? filters.linhaIds.delete(linhaId) : filters.linhaIds.add(linhaId);
-    syncURL(); render();
+    syncURL(); replayIntroAnim(); render();
   }
   function toggleLinhaByTitulo(titulo) {
     const linha = linhasDisponiveis().find((l) => l.titulo === titulo);
@@ -137,7 +145,7 @@
   }
   function toggleInstituicao(inst) {
     filters.instituicao = filters.instituicao === inst ? "" : inst;
-    syncURL(); render();
+    syncURL(); replayIntroAnim(); render();
   }
 
   /* ---- estado corrente derivado, preenchido a cada render() ---- */
@@ -174,6 +182,9 @@
     renderActiveFilters();
 
     d3.select("#sankey-hint").text(`${fmt(matchesForCharts.length)} conexões`);
+    d3.selectAll("#forca-filter button")
+      .classed("is-active", function () { return this.dataset.forca === (filters.forca || ""); })
+      .attr("aria-pressed", function () { return this.dataset.forca === (filters.forca || ""); });
     d3.select("#prof-count-hint").text(`${fmt(currentFilteredProfessores.length)} / ${fmt(professores.length)}`);
   }
 
@@ -202,10 +213,10 @@
 
     const qs = filters.pais ? `&pais=${encodeURIComponent(filters.pais)}` : "";
     const grid = document.getElementById("ods-mini-grid");
-    grid.innerHTML = odsData.ods.map((o) => {
+    grid.innerHTML = odsData.ods.map((o, i) => {
       const n = porOds.get(o.n).size;
       const tip = `ODS ${o.n} · ${o.nome} — ${n} pesquisador${n === 1 ? "" : "es"} estrangeiro${n === 1 ? "" : "s"}`;
-      return `<button type="button" class="ods-tile${n ? "" : " is-empty"}" title="${tip}" aria-label="${tip}"
+      return `<button type="button" class="ods-tile${n ? "" : " is-empty"}" style="--i:${i}" title="${tip}" aria-label="${tip}"
           onclick="location.href='ods.html?ods=${o.n}${qs}'">
           <img src="${o.imagem}" alt="ODS ${o.n}" loading="lazy" /><span class="ods-tile__count">${fmt(n)}</span></button>`;
     }).join("") +
@@ -276,7 +287,7 @@
     const clearField = (key) => () => {
       filters[key] = "";
       if (selects[key]) d3.select(selects[key]).property("value", "");
-      syncURL(); render();
+      syncURL(); replayIntroAnim(); render();
     };
     for (const c of [...filters.ppgs].sort((a, b) => a.localeCompare(b, "pt-BR"))) {
       chips.push({ tipo: "PPG", valor: c, remove: () => togglePPG(c) });
@@ -287,6 +298,13 @@
     if (filters.conceito) chips.push({ tipo: "Conceito CAPES", valor: filters.conceito, remove: clearField("conceito") });
     for (const id of filters.linhaIds) {
       chips.push({ tipo: "Linha", valor: linhaById.get(id)?.titulo || id, remove: () => toggleLinha(id) });
+    }
+    if (filters.forca) {
+      chips.push({
+        tipo: "Força da conexão",
+        valor: filters.forca === "alta" ? "só altas (≥ 0,50)" : "sem as fracas (≥ 0,30)",
+        remove: clearField("forca"),
+      });
     }
     if (filters.pais) chips.push({ tipo: "País", valor: filters.pais, remove: clearField("pais") });
     if (filters.instituicao) chips.push({ tipo: "Universidade", valor: filters.instituicao, remove: clearField("instituicao") });
@@ -338,28 +356,101 @@
     d3.select("#ppg-count-hint").text(filters.ppgs.size ? `${filters.ppgs.size} selecionado(s)` : "");
   }
 
+  /* ---- card SBERT: setas + ângulo (θ = arccos sim) e régua com faixas ---- */
+  const sbertAngle = (function () {
+    const svgEl = document.getElementById("sbert-angle");
+    if (!svgEl) return null;
+    const svg = d3.select(svgEl);
+    const O = { x: 40, y: 116 }, L = 112, R_ARC = 34;
+    const ponta = (deg) => ({ x: O.x + L * Math.cos(deg * Math.PI / 180), y: O.y - L * Math.sin(deg * Math.PI / 180) });
+    const cabeca = (deg) => {            // triângulo da ponta da seta
+      const r = deg * Math.PI / 180, p = ponta(deg), s = 9, w = 4.5;
+      const bx = p.x - s * Math.cos(r), by = p.y + s * Math.sin(r);
+      const nx = -Math.sin(r) * w, ny = -Math.cos(r) * w;
+      return `M${p.x},${p.y}L${bx + nx},${by + ny}L${bx - nx},${by - ny}Z`;
+    };
+    const arco = d3.arc().innerRadius(0).outerRadius(R_ARC);
+
+    // eixos de referência leves (0° e 90°)
+    svg.append("line").attr("class", "sbert-angle__axis")
+      .attr("x1", O.x).attr("y1", O.y).attr("x2", O.x).attr("y2", O.y - L - 6);
+    svg.append("text").attr("class", "sbert-angle__tick").attr("x", O.x - 6).attr("y", O.y - L + 6)
+      .attr("text-anchor", "end").text("90°");
+    svg.append("text").attr("class", "sbert-angle__tick").attr("x", O.x + L + 4).attr("y", O.y + 4).text("0°");
+    const wedge = svg.append("path").attr("class", "sbert-angle__wedge").attr("transform", `translate(${O.x},${O.y})`);
+    // vetor fixo: linha de pesquisa da UEA (horizontal)
+    svg.append("line").attr("class", "sbert-angle__vec sbert-angle__vec--uea")
+      .attr("x1", O.x).attr("y1", O.y).attr("x2", O.x + L - 8).attr("y2", O.y);
+    svg.append("path").attr("class", "sbert-angle__head sbert-angle__head--uea").attr("d", cabeca(0));
+    svg.append("text").attr("class", "sbert-angle__lbl sbert-angle__lbl--uea")
+      .attr("x", O.x + L).attr("y", O.y + 15).attr("text-anchor", "end").text("linha UEA");
+    // vetor móvel: publicação do pesquisador estrangeiro
+    const vec = svg.append("line").attr("class", "sbert-angle__vec sbert-angle__vec--pub").attr("x1", O.x).attr("y1", O.y);
+    const head = svg.append("path").attr("class", "sbert-angle__head sbert-angle__head--pub");
+    const lblPub = svg.append("text").attr("class", "sbert-angle__lbl sbert-angle__lbl--pub").text("publicação");
+    const lblTheta = svg.append("text").attr("class", "sbert-angle__theta");
+    svg.append("circle").attr("class", "sbert-angle__origin").attr("cx", O.x).attr("cy", O.y).attr("r", 3);
+
+    let atual = 90;
+    function desenhar(deg, ativo) {
+      const p = ponta(deg), r = deg * Math.PI / 180;
+      vec.attr("x2", p.x - 8 * Math.cos(r)).attr("y2", p.y + 8 * Math.sin(r));
+      head.attr("d", cabeca(deg));
+      lblPub.attr("x", p.x + 6 * Math.cos(r) + 2).attr("y", p.y - 6 * Math.sin(r) - 2)
+        .attr("text-anchor", deg > 60 ? "start" : "start");
+      // d3.arc mede a partir do eixo vertical, no sentido horário
+      wedge.attr("d", arco({ startAngle: Math.PI / 2 - r, endAngle: Math.PI / 2 }));
+      const m = (deg / 2) * Math.PI / 180, rt = R_ARC + 14;
+      lblTheta.attr("x", O.x + rt * Math.cos(m)).attr("y", O.y - rt * Math.sin(m) + 4)
+        .text(ativo ? `θ ≈ ${Math.round(deg)}°` : "θ");
+      svg.classed("is-idle", !ativo);
+    }
+    desenhar(atual, false);
+
+    return function atualizar(sim) {
+      const ativo = sim != null;
+      const alvo = ativo ? Math.acos(Math.max(0, Math.min(1, sim))) * 180 / Math.PI : 90;
+      const de = atual;
+      atual = alvo;
+      svg.interrupt().transition().duration(520).ease(d3.easeCubicOut)
+        .tween("angulo", () => { const i = d3.interpolateNumber(de, alvo); return (t) => desenhar(i(t), ativo); });
+    };
+  })();
+
   function updateSbertCard(link) {
     const scoreEl = document.getElementById("sbert-score");
-    const fillEl = document.getElementById("sbert-fill");
+    const markerEl = document.getElementById("sbert-marker");
     const pairEl = document.getElementById("sbert-pair");
     const hintEl = document.getElementById("sbert-hint");
     if (!scoreEl) return;
+    const bandLabels = document.querySelectorAll(".sbert-gauge__bands span");
 
+    // card fica abaixo da nuvem de ODS, longe do Sankey: ao tirar o mouse da
+    // conexão, mantém o último par mostrado (só volta ao estado vazio sem dados)
+    if (!link && scoreEl.dataset.temPar) return;
     if (!link || link.avgSimilarity == null) {
+      delete scoreEl.dataset.temPar;
       scoreEl.textContent = "—";
       scoreEl.style.color = "";
-      fillEl.style.width = "0%";
+      markerEl.classList.remove("is-on");
+      bandLabels.forEach((s) => s.classList.remove("is-on"));
       hintEl.textContent = "";
       pairEl.innerHTML = "Passe o mouse sobre uma conexão entre <b>Linha de pesquisa</b> e <b>Instituição estrangeira</b>.";
+      sbertAngle && sbertAngle(null);
       return;
     }
 
     const sim = Math.max(0, Math.min(1, link.avgSimilarity));
+    const faixa = sim >= 0.5 ? "high" : sim >= 0.3 ? "mid" : "low";
+    scoreEl.dataset.temPar = "1";
     scoreEl.textContent = sim.toFixed(3).replace(".", ",");
     scoreEl.style.color = sim >= 0.3 ? "var(--ink-primary)" : "var(--ink-muted)";
-    fillEl.style.width = `${(sim * 100).toFixed(1)}%`;
+    markerEl.style.left = `${(sim * 100).toFixed(1)}%`;
+    markerEl.classList.add("is-on");
+    bandLabels.forEach((s) => s.classList.toggle("is-on", s.dataset.band === faixa));
     hintEl.textContent = `${fmt(link.realValue)} conexão(ões)`;
     pairEl.innerHTML = `<b>${link.tooltipLabel}</b> ↔ ${link.target.name}`;
+    sbertAngle && sbertAngle(sim);
   }
 
   function renderLinhasList(linhasAtuais, matchSubset) {
@@ -416,8 +507,9 @@
     const wrap = d3.select("#foreign-ranking");
     if (!ranked.length) { wrap.html('<div class="empty-hint">Sem pesquisadores para os filtros atuais.</div>'); return; }
 
+    if (isIntroAnim()) wrap.selectAll(".rank").remove(); // recria as linhas para a animação rodar de novo
     const rows = wrap.selectAll(".rank").data(ranked, (d) => d.nome).join("div").attr("class", "rank");
-    rows.style("cursor", "pointer").on("click", (_, d) => {
+    rows.style("--i", (_, i) => i).style("cursor", "pointer").on("click", (_, d) => {
       const q = new URLSearchParams({ oa: d.oaId, name: d.nome });
       location.href = `professor.html?${q.toString()}`;
     });

@@ -80,6 +80,10 @@
       .data(institutions)
       .join("path")
       .attr("class", "flow-arc")
+      .attr("pathLength", 1)
+      // entrada orgânica: atraso aleatório (mais cedo para quem tem mais matches) e duração própria
+      .style("--d", (d) => Math.round(200 + Math.random() * 900 + 300 / Math.sqrt(1 + d.n_matches)) + "ms")
+      .style("--dur", () => Math.round(700 + Math.random() * 800) + "ms")
       .attr("stroke", (d) => colorScale(d.n_matches))
       .attr("stroke-width", (d) => widthScale(d.n_matches))
       .attr("stroke-opacity", 0.75)

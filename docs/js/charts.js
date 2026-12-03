@@ -83,6 +83,44 @@ function buildSankeyGraph(matchSubset, opts) {
   return { nodes, links, cols, ppgByTitulo };
 }
 
+/* Miniatura do card SBERT para o tooltip das conexões: setas com o ângulo
+   θ = arccos(similaridade) + régua 0–1 com as faixas (0,3 e 0,5) e marcador. */
+function miniSimilarityHTML(sim) {
+  const s = Math.max(0, Math.min(1, sim));
+  const deg = Math.acos(s) * 180 / Math.PI, r = deg * Math.PI / 180;
+  const O = { x: 6, y: 46 }, L = 44, RA = 16;
+  const px = O.x + L * Math.cos(r), py = O.y - L * Math.sin(r);
+  const head = (x, y, ang) => {
+    const sz = 6, w = 3, bx = x - sz * Math.cos(ang), by = y + sz * Math.sin(ang);
+    const nx = -Math.sin(ang) * w, ny = -Math.cos(ang) * w;
+    return `M${x.toFixed(1)},${y.toFixed(1)}L${(bx + nx).toFixed(1)},${(by + ny).toFixed(1)}L${(bx - nx).toFixed(1)},${(by - ny).toFixed(1)}Z`;
+  };
+  const ax = O.x + RA * Math.cos(r), ay = O.y - RA * Math.sin(r);
+  const wedge = `M${O.x},${O.y}L${O.x + RA},${O.y}A${RA},${RA} 0 0 0 ${ax.toFixed(1)},${ay.toFixed(1)}Z`;
+  const faixa = s >= 0.5 ? "alta" : s >= 0.3 ? "moderada" : "fraca";
+  const W = 132, mx = (s * W).toFixed(1);
+  return `<div class="tt-sim">
+    <svg class="tt-sim__angle" viewBox="0 0 64 52" width="64" height="52" aria-hidden="true">
+      <line class="tt-sim__axis" x1="${O.x}" y1="${O.y}" x2="${O.x}" y2="${O.y - L}"/>
+      <path class="tt-sim__wedge" d="${wedge}"/>
+      <line class="tt-sim__uea" x1="${O.x}" y1="${O.y}" x2="${O.x + L - 5}" y2="${O.y}"/>
+      <path class="tt-sim__uea-h" d="${head(O.x + L, O.y, 0)}"/>
+      <line class="tt-sim__pub" x1="${O.x}" y1="${O.y}" x2="${(px - 5 * Math.cos(r)).toFixed(1)}" y2="${(py + 5 * Math.sin(r)).toFixed(1)}"/>
+      <path class="tt-sim__pub-h" d="${head(px, py, r)}"/>
+    </svg>
+    <div class="tt-sim__right">
+      <div class="tt-sim__val">θ ≈ ${Math.round(deg)}° · <b>${faixa}</b></div>
+      <svg class="tt-sim__gauge" viewBox="0 0 ${W} 16" width="${W}" height="16" aria-hidden="true">
+        <rect class="tt-sim__b1" x="0" y="5" width="${0.3 * W}" height="6" rx="3"/>
+        <rect class="tt-sim__b2" x="${0.3 * W}" y="5" width="${0.2 * W}" height="6"/>
+        <rect class="tt-sim__b3" x="${0.5 * W}" y="5" width="${0.5 * W}" height="6" rx="3"/>
+        <line class="tt-sim__mark" x1="${mx}" y1="1" x2="${mx}" y2="15"/>
+      </svg>
+      <div class="tt-sim__scale"><span>0</span><span>0,3</span><span>0,5</span><span>1</span></div>
+    </div>
+  </div>`;
+}
+
 function renderSankey(el, matchSubset, ppgColorInfo, opts = {}) {
   const container = d3.select(el);
   container.selectAll("*").remove();
@@ -138,16 +176,28 @@ function renderSankey(el, matchSubset, ppgColorInfo, opts = {}) {
     .data(links)
     .join("path")
     .attr("class", "sankey-link")
+    .attr("pathLength", 1)
     .attr("d", d3.sankeyLinkHorizontal())
     .attr("stroke", (d) => colorForLink(d.linha))
     .attr("stroke-opacity", (d) => (d.isOther ? 0.22 : 0.42))
     .attr("stroke-width", (d) => Math.max(d.isOther ? 0.6 : 1.2, d.width));
 
+  // entrada orgânica (só no 1º carregamento): cada conexão começa a se
+  // desenhar num tempo próprio — segue a altura de origem (de cima p/ baixo)
+  // com um pouco de acaso, e cada uma tem uma duração diferente
+  if (isIntroAnim()) {
+    const yMax = d3.max(links, (l) => l.y0) || 1;
+    linkPaths
+      .style("--d", (l) => Math.round(450 + (l.y0 / yMax) * 650 + Math.random() * 450) + "ms")
+      .style("--dur", () => Math.round(800 + Math.random() * 700) + "ms");
+  }
+
   const nodeG = svg.append("g");
   const nodeSel = nodeG.selectAll("g")
     .data(nodes)
     .join("g")
-    .attr("class", "sankey-node");
+    .attr("class", "sankey-node")
+    .style("--i", (d) => d.colIndex);
 
   nodeSel.append("rect")
     .attr("x", (d) => d.x0)
@@ -185,7 +235,9 @@ function renderSankey(el, matchSubset, ppgColorInfo, opts = {}) {
       dim((l) => l !== d, (n) => n !== d.source && n !== d.target);
       showTooltip(ev.clientX, ev.clientY,
         `<b>${d.tooltipLabel}</b><br>${truncateLabel(d.target.name, 40)}<br>${fmt(d.realValue)} conexão(ões)` +
-        (d.avgSimilarity != null ? `<br>Similaridade (SBERT): ${d.avgSimilarity.toFixed(2)}` : ""));
+        (d.avgSimilarity != null
+          ? `<br>Similaridade (SBERT): ${d.avgSimilarity.toFixed(2)}` + miniSimilarityHTML(d.avgSimilarity)
+          : ""));
       opts.onLinkHover && opts.onLinkHover(d);
     })
     .on("mouseleave", function () { dim(() => false, () => false); hideTooltip(); opts.onLinkHover && opts.onLinkHover(null); });
@@ -260,14 +312,14 @@ function renderOdsWordCloud(el, items, opts = {}) {
     text.attr("x", spot.cx).attr("y", spot.cy);
     // static: sem animação nem eventos (cópia serializada para o relatório)
     if (opts.static) continue;
+    const animar = isIntroAnim();
     text
-      .style("opacity", 0)
+      .style("opacity", animar ? 0 : 1)
       .on("mousemove", (ev) => showTooltip(ev.clientX, ev.clientY,
         `<b>ODS ${d.n} · ${d.nome}</b><br>${fmt(d.conexoes)} conexão(ões)<br>${fmt(d.pesquisadores)} pesquisador(es) estrangeiro(s)`))
       .on("mouseleave", hideTooltip)
-      .on("click", () => { hideTooltip(); opts.onClick && opts.onClick(d); })
-      .transition().duration(450).delay(placed.length * 25)
-      .style("opacity", 1);
+      .on("click", () => { hideTooltip(); opts.onClick && opts.onClick(d); });
+    if (animar) text.transition().duration(450).delay(300 + placed.length * 35).style("opacity", 1);
   }
 }
 
@@ -388,6 +440,8 @@ function normalizeCountry(name) {
     Germany: "Alemanha", Ghana: "Gana", Angola: "Angola", Algeria: "Argélia",
     Mozambique: "Moçambique", "South Africa": "África do Sul", "United Kingdom": "Reino Unido", Singapore: "Singapura", Italy: "Itália",
     "United States of America": "Estados Unidos", "United States": "Estados Unidos",
+    Mexico: "México", Rwanda: "Ruanda", Brazil: "Brasil", Botswana: "Botsuana",
+    "Dem. Rep. Congo": "República Democrática do Congo",
   };
   return map[name] || name;
 }

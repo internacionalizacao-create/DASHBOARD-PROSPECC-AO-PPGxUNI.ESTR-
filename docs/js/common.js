@@ -17,6 +17,25 @@
    canônica de um PPG.
    ========================================================================== */
 
+/* Animação de entrada dos gráficos: no primeiro carregamento e a cada troca
+   de filtro (replayIntroAnim). A classe .intro-anim no <html> liga as
+   animações do CSS (seção "Motion de entrada") e sai alguns segundos depois,
+   então redimensionar a janela não anima. Respeita prefers-reduced-motion. */
+const INTRO_ANIM_OK = !window.matchMedia || !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+let introAnimTimer = null;
+if (INTRO_ANIM_OK) document.documentElement.classList.add("intro-anim");
+function isIntroAnim() { return document.documentElement.classList.contains("intro-anim"); }
+function endIntroAnimSoon(ms = 4000) {
+  clearTimeout(introAnimTimer);
+  introAnimTimer = setTimeout(() => document.documentElement.classList.remove("intro-anim"), ms);
+}
+// chamada antes de re-renderizar os gráficos após trocar um filtro
+function replayIntroAnim() {
+  if (!INTRO_ANIM_OK) return;
+  document.documentElement.classList.add("intro-anim");
+  endIntroAnimSoon(3500);
+}
+
 let CAT_COLORS = [
   "#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#e87ba4", "#008300", "#4a3aa7", "#e34948",
 ];
@@ -114,6 +133,7 @@ async function loadData() {
 
   const capesByCode = new Map(capesNotas.programas.map((p) => [p.codigo.normalize("NFC"), p]));
 
+  endIntroAnimSoon();
   return {
     ppgs, professores, linha_matches, institutions, manaus,
     institutionByName, professorById, ppgByCodigo, linhaById,
@@ -151,6 +171,7 @@ function readFiltersFromURL() {
     modalidade: p.get("modalidade") || "",
     situacao: p.get("situacao") || "",
     conceito: p.get("conceito") || "",
+    forca: p.get("forca") || "",        // "" | "moderada" (≥ 0,30) | "alta" (≥ 0,50)
   };
 }
 
@@ -166,6 +187,7 @@ function filtersToURL(filters) {
   if (filters.modalidade) p.set("modalidade", filters.modalidade);
   if (filters.situacao) p.set("situacao", filters.situacao);
   if (filters.conceito) p.set("conceito", filters.conceito);
+  if (filters.forca) p.set("forca", filters.forca);
   return p.toString();
 }
 
@@ -179,8 +201,13 @@ function applyProfessorFilters(professores, filters, capesByCode) {
   });
 }
 
+/* força mínima da conexão (similaridade SBERT): mesmas faixas do card SBERT */
+const FORCA_MIN_SCORE = { moderada: 0.3, alta: 0.5 };
+
 function applyLinhaMatchFilters(linhaMatches, filters) {
+  const minScore = FORCA_MIN_SCORE[filters.forca] || 0;
   return linhaMatches.filter((m) => {
+    if (minScore && (m.score || 0) < minScore) return false;
     if (filters.ppgs.size && !filters.ppgs.has(m.ppg_codigo)) return false;
     if (filters.linhaIds.size && !filters.linhaIds.has(m.linha_id)) return false;
     if (filters.pais && m.foreign_country !== filters.pais) return false;

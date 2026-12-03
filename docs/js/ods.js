@@ -58,13 +58,13 @@
   for (const p of paises) selPais.insertAdjacentHTML("beforeend", `<option value="${esc(p)}">${esc(p)}</option>`);
   if (!paises.includes(pais)) pais = "";
   selPais.value = pais;
-  selPais.addEventListener("change", () => { pais = selPais.value; syncURL(); renderDetail(); renderMatrix(); });
+  selPais.addEventListener("change", () => { pais = selPais.value; syncURL(); replayIntroAnim(); renderDetail(); renderMatrix(); });
 
   /* ---------- grade dos 17 ODS + logo ---------- */
   const grid = document.getElementById("ods-grid");
-  grid.innerHTML = ODS.map((o) => {
+  grid.innerHTML = ODS.map((o, i) => {
     const n = linhasPorOds.get(o.n).length;
-    return `<button type="button" class="ods-tile" data-ods="${o.n}" aria-pressed="false"
+    return `<button type="button" class="ods-tile" style="--i:${i}" data-ods="${o.n}" aria-pressed="false"
         aria-label="ODS ${o.n} – ${esc(o.nome)}, ${n} linhas da UEA" title="ODS ${o.n} · ${esc(o.nome)}">
         <img src="${o.imagem}" alt="ODS ${o.n} – ${esc(o.nome)}" loading="lazy" />
         <span class="ods-tile__count">${n}</span>
@@ -80,6 +80,7 @@
   function select(n) {
     selected = selected === n ? null : n;
     syncURL();
+    replayIntroAnim();
     renderGrid();
     renderDetail();
     renderMatrix();
@@ -206,7 +207,7 @@
     <option value="contatos">Pesquisadores com match forte</option>
     <option value="share" ${OA ? "" : "disabled"}>Participação no ODS (OpenAlex)${OA ? "" : " — pendente"}</option>
     <option value="esp" ${OA ? "" : "disabled"}>Índice de especialização (OpenAlex)${OA ? "" : " — pendente"}</option>`;
-  selMetric.addEventListener("change", () => { metric = selMetric.value; renderMatrix(); });
+  selMetric.addEventListener("change", () => { metric = selMetric.value; replayIntroAnim(); renderMatrix(); });
 
   function renderMatrix() {
     const usaOA = metric !== "contatos";
@@ -255,8 +256,8 @@
               <img src="${o.imagem}" alt="ODS ${o.n}" /></th>`).join("")}
           <th class="ods-matrix__total">${totalLabel}</th>
         </tr></thead>
-        <tbody>${linhas.map((l) => `
-          <tr${l.pequena ? ' class="is-small" title="Poucos trabalhos indexados: resultado instável"' : ""}>
+        <tbody>${linhas.map((l, i) => `
+          <tr style="--i:${i}"${l.pequena ? ' class="is-small" title="Poucos trabalhos indexados: resultado instável"' : ""}>
             <th class="ods-matrix__inst" scope="row">${esc(l.inst)}${l.pequena ? ' <em class="ods-warn">⚠</em>' : ""}<small>${esc(l.pais)}</small></th>
             ${l.cells.map((v, i) => {
               const a = v ? Math.round(Math.sqrt(v / max) * 100) : 0;
@@ -272,4 +273,5 @@
   renderGrid();
   renderDetail();
   renderMatrix();
+  endIntroAnimSoon();
 })();

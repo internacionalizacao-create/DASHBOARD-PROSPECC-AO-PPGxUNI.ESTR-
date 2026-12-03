@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <script>(function(){var t=localStorage.getItem('faap-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);})();</script>
 <title>FIND AN ACADEMIC PARTNER - FAAP · Painel</title>
-<link rel="stylesheet" href="css/style.css?v=33" />
+<link rel="stylesheet" href="css/style.css?v=47" />
 </head>
 <body>
 
@@ -104,8 +104,14 @@
   <!-- ===================== Coluna 2 — Sankey ===================== -->
   <section class="col col--center">
     <div class="panel panel--grow" data-help="Diagrama de fluxo (Sankey): liga a linha de pesquisa oficial do PPG à instituição estrangeira onde foi encontrado um pesquisador com trabalho semanticamente parecido. A espessura de cada faixa é proporcional ao número de conexões; passe o mouse sobre uma faixa para ver o valor exato.">
-      <div class="panel__header">
+      <div class="panel__header panel__header--tools">
         <span class="panel__title">Linha de pesquisa × Instituição estrangeira</span>
+        <div class="seg" id="forca-filter" role="group" aria-label="Força das conexões"
+             data-help="Filtra as conexões pela similaridade semântica (SBERT) entre a linha de pesquisa e o trabalho do pesquisador estrangeiro. &quot;Sem as fracas&quot; ignora as conexões abaixo de 0,30; &quot;Só altas&quot; mantém apenas as de 0,50 ou mais. Vale para todo o painel (mapa, ODS, ranking e relatório).">
+          <button type="button" data-forca="" class="is-active" aria-pressed="true">Todas</button>
+          <button type="button" data-forca="moderada" aria-pressed="false">Sem as fracas <small>≥ 0,30</small></button>
+          <button type="button" data-forca="alta" aria-pressed="false">Só altas <small>≥ 0,50</small></button>
+        </div>
         <span class="panel__hint" id="sankey-hint"></span>
       </div>
       <div class="panel__body" id="sankey-chart"></div>
@@ -117,16 +123,33 @@
         <span class="panel__hint" id="sbert-hint"></span>
       </div>
       <div class="sbert-body">
-        <div class="sbert-readout">
-          <div class="sbert-score" id="sbert-score">—</div>
-          <div class="sbert-pair" id="sbert-pair">Passe o mouse sobre uma conexão entre Linha de pesquisa e Instituição estrangeira.</div>
-        </div>
-        <div class="sbert-gauge">
-          <div class="sbert-gauge__track">
-            <div class="sbert-gauge__fill" id="sbert-fill"></div>
-            <div class="sbert-gauge__threshold" title="Limiar de referência usado no matching (0,30)"></div>
+        <div class="sbert-visual">
+          <!-- opção 1: os dois embeddings como setas; o ângulo entre elas é θ = arccos(similaridade) -->
+          <svg class="sbert-angle" id="sbert-angle" viewBox="0 0 190 140" role="img"
+               aria-label="Ângulo entre o vetor da linha de pesquisa e o vetor da publicação"></svg>
+          <div class="sbert-main">
+            <div class="sbert-readout">
+              <div class="sbert-score" id="sbert-score">—</div>
+              <div class="sbert-pair" id="sbert-pair">Passe o mouse sobre uma conexão entre Linha de pesquisa e Instituição estrangeira.</div>
+            </div>
+            <!-- opção 2: régua 0–1 com faixas nomeadas e marcador do par atual -->
+            <div class="sbert-gauge">
+              <div class="sbert-gauge__track">
+                <div class="sbert-band sbert-band--low" style="width:30%"></div>
+                <div class="sbert-band sbert-band--mid" style="width:20%"></div>
+                <div class="sbert-band sbert-band--high" style="width:50%"></div>
+                <div class="sbert-gauge__marker" id="sbert-marker" aria-hidden="true"></div>
+              </div>
+              <div class="sbert-gauge__bands">
+                <span data-band="low" style="left:15%">fraca / sem relação</span>
+                <span data-band="mid" style="left:40%">moderada</span>
+                <span data-band="high" style="left:75%">alta</span>
+              </div>
+              <div class="sbert-gauge__scale">
+                <span style="left:0%">0,0</span><span style="left:30%">0,3</span><span style="left:50%">0,5</span><span style="left:100%">1,0</span>
+              </div>
+            </div>
           </div>
-          <div class="sbert-gauge__scale"><span>0,0</span><span>0,5</span><span>1,0</span></div>
         </div>
         <p class="sbert-desc">
           A <b>similaridade de cosseno</b> mede o ângulo entre dois vetores — aqui, os
@@ -134,6 +157,8 @@
           da linha de pesquisa oficial do PPG e para uma publicação do pesquisador
           estrangeiro. Quanto mais próxima de <b>1</b>, mais parecido é o significado dos
           dois textos; próxima de <b>0</b>, os textos não têm relação semântica.
+          No desenho, cada texto é uma seta: o ângulo entre elas é <b>θ = arccos(similaridade)</b>
+          — 0° quando os sentidos coincidem, 90° quando não têm nada em comum.
         </p>
       </div>
     </div>
@@ -195,9 +220,9 @@
 <script src="lib/d3.v7.min.js"></script>
 <script src="lib/d3-sankey.min.js"></script>
 <script src="lib/topojson-client.min.js"></script>
-<script src="js/common.js?v=28"></script>
-<script src="js/charts.js?v=33"></script>
+<script src="js/common.js?v=47"></script>
+<script src="js/charts.js?v=46"></script>
 <script src="js/report.js?v=31"></script>
-<script src="js/page1.js?v=35"></script>
+<script src="js/page1.js?v=47"></script>
 </body>
 </html>

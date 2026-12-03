@@ -308,6 +308,25 @@ html, body {
   text-transform: uppercase; letter-spacing: 0.06em;
 }
 .panel__hint { font-size: 10.5px; color: var(--ink-muted); }
+.panel__header--tools { align-items: center; gap: 12px; }
+.panel__header--tools .panel__title { flex: none; }
+.panel__header--tools .panel__hint { margin-left: auto; }
+
+/* controle segmentado (filtro de força das conexões no topo do Sankey) */
+.seg {
+  display: inline-flex; padding: 2px; gap: 2px; border-radius: var(--radius-pill);
+  background: var(--surface-alt); border: 1px solid var(--border-hairline);
+}
+.seg button {
+  font: inherit; font-size: 11px; font-weight: 600; color: var(--ink-secondary);
+  background: transparent; border: 0; border-radius: var(--radius-pill);
+  padding: 4px 10px; cursor: pointer; white-space: nowrap;
+  transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+.seg button small { font-size: 10px; opacity: .7; font-variant-numeric: tabular-nums; }
+.seg button:hover { background: var(--surface-hover); }
+.seg button.is-active { background: var(--accent-strong); color: var(--ink-on-accent); }
+.seg button.is-active small { opacity: .85; }
 .panel__body {
   flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden;
   display: flex; flex-direction: column;
@@ -438,6 +457,36 @@ h1, h2, h3 { color: var(--ink-primary); margin: 0; font-weight: 700; letter-spac
 .viz-tooltip.is-visible { opacity: 1; transform: translate(-50%, calc(-100% - 14px)) scale(1); }
 .viz-tooltip b { color: #bdf0d6; }
 
+/* miniatura do card SBERT dentro do tooltip das conexões do Sankey */
+.tt-sim {
+  --tt-uea: #bdf0d6; --tt-pub: #ffa775; --tt-line: rgba(255,255,255,.35);
+  --tt-b1: rgba(255,255,255,.18); --tt-b2: rgba(189,240,214,.5); --tt-b3: #5fc192;
+  display: flex; align-items: center; gap: 10px; margin-top: 7px; padding-top: 7px;
+  border-top: 1px solid rgba(255,255,255,.18);
+}
+:root[data-theme="dark"] .tt-sim {
+  --tt-uea: #0b3d2b; --tt-pub: #b23f0c; --tt-line: rgba(6,18,10,.35);
+  --tt-b1: rgba(6,18,10,.12); --tt-b2: rgba(11,61,43,.35); --tt-b3: #0b6b45;
+  border-top-color: rgba(6,18,10,.2);
+}
+.tt-sim__angle { flex: none; overflow: visible; }
+.tt-sim__axis { stroke: var(--tt-line); stroke-width: 1; stroke-dasharray: 2 2; }
+.tt-sim__wedge { fill: var(--tt-line); opacity: .6; }
+.tt-sim__uea { stroke: var(--tt-uea); stroke-width: 2.2; stroke-linecap: round; }
+.tt-sim__uea-h { fill: var(--tt-uea); }
+.tt-sim__pub { stroke: var(--tt-pub); stroke-width: 2.2; stroke-linecap: round; }
+.tt-sim__pub-h { fill: var(--tt-pub); }
+.tt-sim__right { display: flex; flex-direction: column; gap: 2px; }
+.tt-sim__val { font-size: 11px; font-variant-numeric: tabular-nums; }
+.tt-sim__b1 { fill: var(--tt-b1); } .tt-sim__b2 { fill: var(--tt-b2); } .tt-sim__b3 { fill: var(--tt-b3); }
+.tt-sim__mark { stroke: var(--tt-pub); stroke-width: 2.5; stroke-linecap: round; }
+.tt-sim__scale { position: relative; width: 132px; height: 11px; font-size: 9px; opacity: .75; font-variant-numeric: tabular-nums; }
+.tt-sim__scale span { position: absolute; transform: translateX(-50%); }
+.tt-sim__scale span:nth-child(1) { left: 0; transform: none; }
+.tt-sim__scale span:nth-child(2) { left: 30%; }
+.tt-sim__scale span:nth-child(3) { left: 50%; }
+.tt-sim__scale span:nth-child(4) { left: 100%; transform: translateX(-100%); }
+
 /* ==========================================================================
    Tooltip de ajuda (hover parado por 3s sobre um card/gráfico — ver
    initHelpTooltips em common.js). Visual deliberadamente diferente do
@@ -500,22 +549,64 @@ h1, h2, h3 { color: var(--ink-primary); margin: 0; font-weight: 700; letter-spac
 }
 .sbert-pair { font-size: 12.5px; font-weight: 600; color: var(--ink-secondary); line-height: 1.4; }
 .sbert-pair b { color: var(--ink-primary); }
+/* layout: desenho do ângulo à esquerda, valor + régua à direita */
+.sbert-visual { display: flex; align-items: center; gap: 18px; }
+.sbert-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+
+/* opção 1 — setas e ângulo */
+.sbert-angle { flex: none; width: 190px; height: 140px; overflow: visible; }
+.sbert-angle__axis { stroke: var(--border-strong); stroke-width: 1; stroke-dasharray: 3 3; }
+.sbert-angle__tick { font-size: 9px; fill: var(--ink-muted); }
+.sbert-angle__wedge { fill: var(--accent-wash); stroke: var(--accent); stroke-width: 1; stroke-opacity: .5; }
+.sbert-angle__vec { stroke-width: 3; stroke-linecap: round; }
+.sbert-angle__vec--uea { stroke: var(--accent-strong); }
+.sbert-angle__head--uea { fill: var(--accent-strong); }
+.sbert-angle__vec--pub { stroke: var(--cat-2); }
+.sbert-angle__head--pub { fill: var(--cat-2); }
+.sbert-angle__lbl { font-size: 10.5px; font-weight: 700; }
+.sbert-angle__lbl--uea { fill: var(--accent-strong); }
+.sbert-angle__lbl--pub { fill: var(--cat-2); }
+.sbert-angle__theta { font-size: 11px; font-weight: 800; fill: var(--ink-primary); font-variant-numeric: tabular-nums; }
+.sbert-angle__origin { fill: var(--ink-primary); }
+.sbert-angle.is-idle .sbert-angle__vec--pub,
+.sbert-angle.is-idle .sbert-angle__head--pub,
+.sbert-angle.is-idle .sbert-angle__lbl--pub,
+.sbert-angle.is-idle .sbert-angle__wedge { opacity: .35; }
+
+/* opção 2 — régua 0–1 com faixas nomeadas */
+.sbert-gauge { position: relative; }
 .sbert-gauge__track {
-  position: relative; height: 8px; border-radius: var(--radius-pill);
-  background: var(--surface-alt); border: 1px solid var(--border-hairline); overflow: visible;
+  position: relative; display: flex; height: 10px; border-radius: var(--radius-pill);
+  border: 1px solid var(--border-hairline); overflow: visible;
 }
-.sbert-gauge__fill {
-  height: 100%; width: 0%; border-radius: var(--radius-pill);
-  background: var(--accent-strong); transition: width var(--dur-mid) var(--ease);
+.sbert-band { height: 100%; }
+.sbert-band--low { background: var(--chart-seq-1); border-radius: var(--radius-pill) 0 0 var(--radius-pill); }
+.sbert-band--mid { background: var(--chart-seq-3); }
+.sbert-band--high { background: var(--chart-seq-5); border-radius: 0 var(--radius-pill) var(--radius-pill) 0; }
+.sbert-gauge__marker {
+  position: absolute; top: -7px; left: 0%; width: 0; height: 0;
+  border-left: 6px solid transparent; border-right: 6px solid transparent;
+  border-top: 7px solid var(--ink-primary); transform: translateX(-6px);
+  opacity: 0; transition: left 520ms cubic-bezier(.25, .8, .3, 1), opacity var(--dur-fast) var(--ease);
 }
-.sbert-gauge__threshold {
-  position: absolute; top: -3px; bottom: -3px; left: 30%;
-  width: 2px; background: var(--ink-muted); opacity: 0.6;
+.sbert-gauge__marker::after {
+  content: ""; position: absolute; left: -1px; top: -1px; width: 2px; height: 18px; background: var(--ink-primary);
 }
-.sbert-gauge__scale {
-  display: flex; justify-content: space-between; margin-top: 4px;
-  font-size: 10px; color: var(--ink-muted); font-variant-numeric: tabular-nums;
+.sbert-gauge__marker.is-on { opacity: 1; }
+.sbert-gauge__bands, .sbert-gauge__scale { position: relative; height: 14px; margin-top: 3px; }
+.sbert-gauge__bands span, .sbert-gauge__scale span {
+  position: absolute; transform: translateX(-50%); white-space: nowrap;
 }
+.sbert-gauge__bands span {
+  font-size: 10.5px; color: var(--ink-muted); font-weight: 600;
+  transition: color var(--dur-fast) var(--ease);
+}
+.sbert-gauge__bands span.is-on { color: var(--ink-primary); font-weight: 800; }
+.sbert-gauge__scale { margin-top: 0; }
+.sbert-gauge__scale span { font-size: 10px; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+.sbert-gauge__scale span:first-child { transform: none; }
+.sbert-gauge__scale span:last-child { transform: translateX(-100%); }
+@media (max-width: 1200px) { .sbert-visual { flex-direction: column; align-items: stretch; } .sbert-angle { align-self: center; } }
 .sbert-desc { font-size: 11.5px; line-height: 1.55; color: var(--ink-muted); margin: 0; }
 .sbert-desc b { color: var(--ink-secondary); }
 
@@ -605,6 +696,42 @@ h1, h2, h3 { color: var(--ink-primary); margin: 0; font-weight: 700; letter-spac
 .col:nth-child(3) .panel:nth-child(2) { animation-delay: 140ms; }
 .col:nth-child(3) .panel:nth-child(3) { animation-delay: 180ms; }
 .col:nth-child(3) .panel:nth-child(4) { animation-delay: 220ms; }
+
+/* Animação dos gráficos — só no 1º carregamento (classe .intro-anim no <html>,
+   ligada/desligada em common.js). Tudo termina em ~2,5 s. */
+@keyframes intro-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes intro-grow-y { from { opacity: 0; transform: scaleY(0); } to { opacity: 1; transform: scaleY(1); } }
+@keyframes intro-pop { from { opacity: 0; transform: scale(0.6); } to { opacity: 1; transform: scale(1); } }
+@keyframes intro-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes intro-slide { from { opacity: 0; transform: translateX(-12px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes intro-fade-up { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+.intro-anim .sankey-node rect {
+  transform-box: fill-box; transform-origin: center;
+  animation: intro-grow-y 450ms var(--ease) both; animation-delay: calc(var(--i, 0) * 120ms);
+}
+/* conexões: atraso (--d) e duração (--dur) individuais, definidos no JS,
+   com curva suave de desaceleração → efeito de "crescer" orgânico */
+.intro-anim .sankey-link {
+  stroke-dasharray: 1;
+  animation: intro-draw var(--dur, 1000ms) cubic-bezier(.25, .8, .3, 1) both;
+  animation-delay: var(--d, 450ms);
+}
+.intro-anim .sankey-node text,
+.intro-anim .sankey-col-title { animation: intro-fade 400ms ease both; animation-delay: 400ms; }
+.intro-anim .map-country { animation: intro-fade 600ms ease both; }
+.intro-anim .flow-arc {
+  stroke-dasharray: 1;
+  animation: intro-draw var(--dur, 1000ms) cubic-bezier(.25, .8, .3, 1) both;
+  animation-delay: var(--d, 300ms);
+}
+.intro-anim .flow-dot-dest {
+  transform-box: fill-box; transform-origin: center;
+  animation: intro-pop 400ms var(--ease) both; animation-delay: 1500ms;
+}
+.intro-anim .rank { animation: intro-slide 350ms var(--ease) both; animation-delay: calc(var(--i, 0) * 40ms + 150ms); }
+.intro-anim .ods-tile { animation: intro-pop 300ms var(--ease) both; animation-delay: calc(var(--i, 0) * 25ms + 150ms); }
+.intro-anim .ods-matrix tbody tr { animation: intro-fade-up 300ms var(--ease) both; animation-delay: calc(min(var(--i, 0), 30) * 20ms + 200ms); }
 
 /* responsivo simples para telas menores: empilha as 3 colunas em 1 */
 @media (max-width: 980px) {

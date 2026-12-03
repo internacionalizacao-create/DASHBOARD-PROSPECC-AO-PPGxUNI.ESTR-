@@ -18,7 +18,8 @@ os arquivos de cache já populados de cada um — só adiciona chaves novas):
   Estados Unidos (Harvard, MIT, NYU, Boston University, Northeastern, Tufts, Boston College,
   Lesley, Bunker Hill CC, Cambridge College),
   China (Tsinghua, Peking, Zhejiang, Nanjing, Hainan Medical, Sun Yat-sen, Hainan,
-  South China Agricultural).
+  South China Agricultural), México (Universidad Mundial), Ruanda (University of Rwanda),
+  Brasil (UFT, UFVJM), Botsuana (BUAN, UB, BIUST), RD Congo (Kisangani, Lubumbashi, Kinshasa).
 
 Uso:
     ./etl_venv_or_system_python3 etl/linha_match.py [--limit N] [--fontes ALE,GHA,...]
@@ -212,6 +213,28 @@ FONTES = [
      "cache": DASHBOARDS_ROOT / "WEBSCRAPING" / "CHINA" / "Hainan University" / "cache" / "hainan_match_cache.json"},
     {"id": "CHN-SCAU", "pais": "China", "country_code": None, "institution_id": "I101479585",
      "cache": DASHBOARDS_ROOT / "WEBSCRAPING" / "CHINA" / "South China Agricultural University" / "cache" / "scau_match_cache.json"},
+    {"id": "CHN-HEBNU", "pais": "China", "country_code": None, "institution_id": "I94611258",
+     "cache": DASHBOARDS_ROOT / "WEBSCRAPING" / "CHINA" / "Hebei Normal University" / "cache" / "hebnu_match_cache.json"},
+    {"id": "MEX-UMUNDIAL", "pais": "México", "country_code": None, "institution_id": "I4210164539",
+     "cache": DASHBOARDS_ROOT / "WEBSCRAPING" / "MEXICO" / "Universidad Mundial" / "cache" / "umundial_match_cache.json"},
+    {"id": "RWA-UR", "pais": "Ruanda", "country_code": None, "institution_id": "I4210087849",
+     "cache": DASHBOARDS_ROOT / "WEBSCRAPING" / "RUANDA" / "University of Rwanda" / "cache" / "ur_match_cache.json"},
+    {"id": "BRA-UFT", "pais": "Brasil", "country_code": None, "institution_id": "I41458283",
+     "cache": DASHBOARDS_ROOT / "WEBSCRAPING" / "BRASIL" / "Universidade Federal do Tocantins" / "cache" / "uft_match_cache.json"},
+    {"id": "BRA-UFVJM", "pais": "Brasil", "country_code": None, "institution_id": "I4210118133",
+     "cache": DASHBOARDS_ROOT / "WEBSCRAPING" / "BRASIL" / "Universidade Federal dos Vales do Jequitinhonha e Mucuri" / "cache" / "ufvjm_match_cache.json"},
+    {"id": "BWA-BUAN", "pais": "Botsuana", "country_code": None, "institution_id": "I4399598453",
+     "cache": DASHBOARDS_ROOT / "WEBSCRAPING" / "BOTSUANA" / "Botswana University of Agriculture and Natural Resources" / "cache" / "buan_match_cache.json"},
+    {"id": "BWA-UB", "pais": "Botsuana", "country_code": None, "institution_id": "I157273133",
+     "cache": DASHBOARDS_ROOT / "WEBSCRAPING" / "BOTSUANA" / "University of Botswana" / "cache" / "ub_match_cache.json"},
+    {"id": "BWA-BIUST", "pais": "Botsuana", "country_code": None, "institution_id": "I216286881",
+     "cache": DASHBOARDS_ROOT / "WEBSCRAPING" / "BOTSUANA" / "Botswana International University of Science and Technology" / "cache" / "biust_match_cache.json"},
+    {"id": "COD-UNIKIS", "pais": "República Democrática do Congo", "country_code": None, "institution_id": "I63445334",
+     "cache": DASHBOARDS_ROOT / "WEBSCRAPING" / "RD CONGO" / "Université de Kisangani" / "cache" / "unikis_match_cache.json"},
+    {"id": "COD-UNILU", "pais": "República Democrática do Congo", "country_code": None, "institution_id": "I134231150",
+     "cache": DASHBOARDS_ROOT / "WEBSCRAPING" / "RD CONGO" / "University of Lubumbashi" / "cache" / "unilu_match_cache.json"},
+    {"id": "COD-UNIKIN", "pais": "República Democrática do Congo", "country_code": None, "institution_id": "I34942010",
+     "cache": DASHBOARDS_ROOT / "WEBSCRAPING" / "RD CONGO" / "University of Kinshasa" / "cache" / "unikin_match_cache.json"},
 ]
 
 
