@@ -1,4 +1,4 @@
-# FIND A ACADEMIC PARTNER - FAAP · Parcerias Internacionais UEA (PPG × Universidades Estrangeiras)
+# FIND AN ACADEMIC PARTNER - FAAP · Parcerias Internacionais UEA (PPG × Universidades Estrangeiras)
 
 Dashboard interativo que cruza os **Programas de Pós-Graduação (PPG)** da
 **Universidade do Estado do Amazonas (UEA)** — e suas linhas de pesquisa
@@ -12,9 +12,11 @@ convivem na mesma base sem conflito — hoje: Alemanha (país inteiro), Gana,
 Argélia, Moçambique, África do Sul (Johannesburg + Stellenbosch), Angola, 8
 universidades do Reino Unido, 11 instituições de Singapura, 5 universidades da
 Itália (Sapienza, Pisa, G. d'Annunzio Chieti-Pescara, Bologna, Padova — ver
-`WEBSCRAPING/ITALIA/README.txt`) e 10 universidades dos Estados Unidos (Harvard, MIT, NYU,
+`WEBSCRAPING/ITALIA/README.txt`), 11 universidades dos Estados Unidos (Harvard, MIT, NYU,
 Boston University, Northeastern, Tufts, Boston College, Lesley, Bunker Hill
-CC e Cambridge College — ver `WEBSCRAPING/ESTADOS UNIDOS/README.txt`).
+CC, Cambridge College e Columbia — ver `WEBSCRAPING/ESTADOS UNIDOS/README.txt`) e 8
+universidades da China (Tsinghua, Peking, Zhejiang, Nanjing, Hainan Medical,
+Sun Yat-sen, Hainan e South China Agricultural — cache em `WEBSCRAPING/CHINA/`).
 
 **🔗 Site publicado:** https://willpine1992.github.io/DASHBOARD-PROSPECC-AO-PPGxUNI.ESTR/
 **🔗 Site publicado (conta de Internacionalização):** https://internacionalizacao-create.github.io/DASHBOARD-PROSPECC-AO-PPGxUNI.ESTR-/
@@ -36,7 +38,7 @@ partir deste repositório.
 ## Estrutura do repositório
 
 ```
-DASHBOARD PROSPECÇAO PPGxUNI.ESTR/
+FIND AN ACADEMIC PARTNER - FAAP/
 ├── docs/                     # o dashboard publicado (GitHub Pages)
 │   ├── index.html            # Página 1 — Painel
 │   ├── flowmap.html          # Página 2 — Mapa de Fluxo
@@ -54,7 +56,7 @@ DASHBOARD PROSPECÇAO PPGxUNI.ESTR/
 ├── etl/                       # pipeline Python que gera data/dashboard.json
 │   ├── linha_match.py         # match linha de pesquisa oficial × pesquisadores estrangeiros
 │   │                          #    (Alemanha + Gana + Argélia + Moçambique + África do Sul ×2 +
-│   │                          #    Angola + Reino Unido ×8), via OpenAlex + rerank semântico
+│   │                          #    Angola + Reino Unido ×8 + Singapura + Itália + EUA + China ×8), via OpenAlex + rerank semântico
 │   │                          #    (MATCHING/rerank.py)
 │   ├── geocode.py             # geocoding via Nominatim (cache local, usado nas instituições estrangeiras)
 │   ├── export_dashboard_data.py  # gera data/dashboard.json (ppgs + professores + linha_matches)
@@ -88,7 +90,7 @@ cd "DATA BASE UEA/PPGS_LINHAS/etl"
 python3 build_ppgs_linhas.py           # linhas de pesquisa oficiais (aba "PPGs")
 python3 build_docentes.py              # docentes por PPG + ORCID + ID Lattes (aba "PPGxDocente")
 
-cd "../../../DASHBOARD/DASHBOARD PROSPECÇAO PPGxUNI.ESTR"
+cd "../../../DASHBOARD/FIND AN ACADEMIC PARTNER - FAAP"
 python3 etl/linha_match.py             # cruza as linhas de pesquisa oficiais dos PPGs x estrangeiros
 python3 etl/export_dashboard_data.py   # gera data/dashboard.json (ppgs + professores + matches)
 ```
@@ -109,7 +111,7 @@ repositório, porque `docs/js/common.js` busca os dados em
 `../data/dashboard.json`:
 
 ```bash
-cd "DASHBOARD PROSPECÇAO PPGxUNI.ESTR"
+cd "FIND AN ACADEMIC PARTNER - FAAP"
 python3 -m http.server 8000
 ```
 

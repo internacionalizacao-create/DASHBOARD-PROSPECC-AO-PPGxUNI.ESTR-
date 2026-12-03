@@ -138,6 +138,14 @@ MANUAL_INSTITUTION_COORDS: dict[str, tuple[float, float]] = {
     "University of Würzburg": (49.7913, 9.9534),
     "Zeppelin Universität gemeinnützige GmbH": (47.6558, 9.4794),
     "Zoological Research Museum Alexander Koenig": (50.7374, 7.0982),
+    "Tsinghua University": (40.0, 116.3264),
+    "Peking University": (39.9869, 116.3059),
+    "Zhejiang University": (30.2637, 120.1229),
+    "Nanjing University": (32.1105, 118.9589),
+    "Hainan Medical University": (19.9985, 110.3459),
+    "Sun Yat-sen University": (23.0964, 113.2988),
+    "Hainan University": (20.0581, 110.3247),
+    "South China Agricultural University": (23.1595, 113.3557),
 }
 
 GERMANY_CENTER = (51.1657, 10.4515)
@@ -153,6 +161,7 @@ COUNTRY_CENTER_FALLBACK: dict[str, tuple[float, float]] = {
     "Singapura": (1.3521, 103.8198),
     "Itália": (41.9028, 12.4964),
     "Estados Unidos": (42.3601, -71.0589),
+    "China": (39.9042, 116.4074),
 }
 
 GERMAN_CITY_HINTS: dict[str, tuple[float, float]] = {

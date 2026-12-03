@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-11-04",
+ "gerado_em": "2026-12-03",
  "metodo": {
   "classificador": "Sentence-BERT all-MiniLM-L6-v2 (cosseno entre linha traduzida p/ EN e descrição do ODS)",
   "min_sim": 0.2,
@@ -164,28 +164,28 @@
    "ppg_codigo": "CLIAMB",
    "titulo": "Meteorologia tropical",
    "sims": [
-    0.133,
-    0.154,
-    0.232,
-    0.011,
-    0.042,
-    0.137,
-    0.082,
-    0.1,
-    0.012,
-    0.121,
-    0.095,
-    0.056,
-    0.374,
-    0.163,
-    0.276,
+    0.142,
+    0.159,
+    0.217,
     0.028,
-    0.127
+    0.042,
+    0.126,
+    0.066,
+    0.108,
+    0.016,
+    0.115,
+    0.089,
+    0.061,
+    0.379,
+    0.159,
+    0.262,
+    0.01,
+    0.129
    ],
    "ods": [
     {
      "n": 13,
-     "sim": 0.374,
+     "sim": 0.379,
      "peso": 1.0
     }
    ],
@@ -262,28 +262,28 @@
    "ppg_codigo": "CLIAMB",
    "titulo": "Interações Clima",
    "sims": [
-    0.132,
-    0.181,
-    0.155,
-    0.018,
-    0.127,
+    0.065,
+    0.081,
+    0.073,
+    -0.055,
+    0.053,
+    0.053,
+    0.024,
+    0.023,
+    0.036,
+    0.103,
     0.172,
-    0.193,
-    0.12,
-    0.121,
-    0.202,
-    0.256,
-    0.172,
-    0.616,
-    0.288,
-    0.287,
-    0.061,
-    0.238
+    -0.045,
+    0.372,
+    0.119,
+    0.107,
+    -0.004,
+    0.05
    ],
    "ods": [
     {
      "n": 13,
-     "sim": 0.616,
+     "sim": 0.372,
      "peso": 1.0
     }
    ],
@@ -468,28 +468,28 @@
    "ppg_codigo": "EDUCANORTE",
    "titulo": "ESTADO, POLÍTICAS PÚBLICAS E GESTÃO DA EDUCAÇÃO",
    "sims": [
-    0.185,
-    0.251,
-    0.195,
-    0.526,
-    0.249,
-    0.297,
-    0.214,
-    0.239,
-    0.219,
-    0.231,
-    0.255,
-    0.216,
-    0.17,
-    0.12,
-    0.11,
-    0.351,
-    0.241
+    0.142,
+    0.201,
+    0.134,
+    0.475,
+    0.2,
+    0.232,
+    0.151,
+    0.181,
+    0.157,
+    0.186,
+    0.232,
+    0.183,
+    0.116,
+    0.074,
+    0.055,
+    0.33,
+    0.161
    ],
    "ods": [
     {
      "n": 4,
-     "sim": 0.526,
+     "sim": 0.475,
      "peso": 1.0
     }
    ],
@@ -824,34 +824,34 @@
    "ppg_codigo": "PPG PROENSP",
    "titulo": "Tecnologias Sociais e Educativas como Instrumentos para Promoção da Saúde",
    "sims": [
-    0.215,
-    0.201,
-    0.356,
-    0.343,
-    0.142,
-    0.191,
-    0.156,
-    0.063,
-    0.157,
-    0.139,
-    0.112,
-    0.167,
-    0.039,
-    0.094,
-    0.078,
-    0.144,
-    0.185
+    0.212,
+    0.2,
+    0.362,
+    0.348,
+    0.14,
+    0.196,
+    0.163,
+    0.059,
+    0.155,
+    0.133,
+    0.116,
+    0.17,
+    0.044,
+    0.093,
+    0.079,
+    0.146,
+    0.188
    ],
    "ods": [
     {
      "n": 3,
-     "sim": 0.356,
-     "peso": 0.509
+     "sim": 0.362,
+     "peso": 0.51
     },
     {
      "n": 4,
-     "sim": 0.343,
-     "peso": 0.491
+     "sim": 0.348,
+     "peso": 0.49
     }
    ],
    "fraca": false
@@ -984,28 +984,28 @@
    "ppg_codigo": "PPGBEC",
    "titulo": "Ensino de Ciências Naturais na Amazônia",
    "sims": [
-    0.049,
-    0.126,
-    0.189,
-    0.255,
-    0.197,
-    0.144,
-    0.139,
-    0.123,
-    0.123,
-    0.176,
-    0.043,
-    0.132,
-    0.203,
-    0.319,
-    0.473,
-    0.031,
-    0.137
+    0.066,
+    0.156,
+    0.183,
+    0.315,
+    0.195,
+    0.181,
+    0.131,
+    0.103,
+    0.102,
+    0.198,
+    0.084,
+    0.155,
+    0.256,
+    0.34,
+    0.539,
+    0.032,
+    0.156
    ],
    "ods": [
     {
      "n": 15,
-     "sim": 0.473,
+     "sim": 0.539,
      "peso": 1.0
     }
    ],
@@ -1429,33 +1429,33 @@
    "titulo": "DIREITOS DA SÓCIO E BIODIVERSIDADE",
    "sims": [
     0.282,
-    0.199,
+    0.202,
+    0.323,
+    0.258,
     0.319,
-    0.256,
-    0.321,
     0.427,
-    0.327,
-    0.241,
-    0.267,
-    0.337,
+    0.323,
+    0.24,
+    0.27,
+    0.34,
     0.409,
-    0.347,
-    0.271,
-    0.39,
-    0.481,
-    0.408,
-    0.195
+    0.346,
+    0.274,
+    0.394,
+    0.485,
+    0.406,
+    0.2
    ],
    "ods": [
     {
      "n": 15,
-     "sim": 0.481,
-     "peso": 0.53
+     "sim": 0.485,
+     "peso": 0.532
     },
     {
      "n": 6,
      "sim": 0.427,
-     "peso": 0.47
+     "peso": 0.468
     }
    ],
    "fraca": false
@@ -1608,39 +1608,39 @@
    "ppg_codigo": "PPGED",
    "titulo": "Educação e sociodiversidade na Amazônia",
    "sims": [
-    0.266,
-    0.211,
-    0.19,
-    0.459,
-    0.231,
-    0.161,
-    0.069,
-    0.181,
-    0.11,
+    0.265,
+    0.209,
+    0.188,
+    0.454,
+    0.235,
+    0.156,
+    0.066,
+    0.178,
+    0.108,
+    0.438,
+    0.168,
+    0.13,
+    0.112,
+    0.237,
     0.436,
-    0.171,
-    0.134,
-    0.113,
-    0.238,
-    0.437,
-    0.202,
-    0.126
+    0.201,
+    0.124
    ],
    "ods": [
     {
      "n": 4,
-     "sim": 0.459,
-     "peso": 0.345
-    },
-    {
-     "n": 15,
-     "sim": 0.437,
-     "peso": 0.328
+     "sim": 0.454,
+     "peso": 0.342
     },
     {
      "n": 10,
+     "sim": 0.438,
+     "peso": 0.33
+    },
+    {
+     "n": 15,
      "sim": 0.436,
-     "peso": 0.327
+     "peso": 0.328
     }
    ],
    "fraca": false
@@ -1650,27 +1650,27 @@
    "titulo": "Currículo, Cognição e Formação de Professores",
    "sims": [
     0.002,
-    0.123,
-    0.062,
-    0.341,
-    0.137,
+    0.125,
+    0.065,
+    0.354,
+    0.143,
+    0.101,
+    0.047,
+    -0.01,
+    0.077,
+    0.059,
+    0.077,
+    0.067,
+    0.159,
     0.096,
-    0.041,
-    -0.015,
-    0.072,
-    0.051,
-    0.078,
-    0.062,
-    0.157,
-    0.093,
-    0.124,
-    -0.006,
-    0.07
+    0.126,
+    -0.001,
+    0.074
    ],
    "ods": [
     {
      "n": 4,
-     "sim": 0.341,
+     "sim": 0.354,
      "peso": 1.0
     }
    ],
@@ -2005,28 +2005,28 @@
    "ppg_codigo": "PPGEO",
    "titulo": "SISTEMAS DA NATUREZA NA AMAZÔNIA",
    "sims": [
-    0.126,
-    0.204,
-    0.209,
-    0.053,
-    0.124,
-    0.234,
-    0.129,
-    0.076,
-    0.077,
-    0.151,
-    0.14,
-    0.208,
-    0.229,
-    0.396,
-    0.583,
-    0.036,
-    0.099
+    0.156,
+    0.237,
+    0.2,
+    0.069,
+    0.115,
+    0.235,
+    0.174,
+    0.087,
+    0.137,
+    0.17,
+    0.156,
+    0.244,
+    0.256,
+    0.41,
+    0.604,
+    0.033,
+    0.142
    ],
    "ods": [
     {
      "n": 15,
-     "sim": 0.583,
+     "sim": 0.604,
      "peso": 1.0
     }
    ],
@@ -2067,28 +2067,28 @@
    "ppg_codigo": "PPGH",
    "titulo": "Hematologia",
    "sims": [
-    -0.012,
-    -0.05,
-    0.174,
-    -0.026,
     -0.006,
-    0.118,
-    -0.026,
-    0.008,
-    -0.016,
-    -0.037,
+    -0.049,
+    0.159,
+    -0.039,
+    -0.01,
+    0.107,
+    -0.034,
     0.004,
-    -0.047,
-    -0.015,
-    0.032,
-    0.036,
-    0.028,
-    -0.014
+    -0.02,
+    -0.034,
+    -0.005,
+    -0.055,
+    -0.019,
+    0.026,
+    0.026,
+    0.023,
+    -0.021
    ],
    "ods": [
     {
      "n": 3,
-     "sim": 0.174,
+     "sim": 0.159,
      "peso": 1.0
     }
    ],
@@ -2129,29 +2129,34 @@
    "ppg_codigo": "PPGICH",
    "titulo": "Capital imaterial: produção e circulação de saberes",
    "sims": [
-    0.057,
-    0.113,
-    0.077,
-    0.299,
-    0.105,
-    0.088,
-    0.062,
-    0.16,
-    0.197,
-    0.187,
-    0.126,
-    0.175,
-    0.025,
-    0.116,
-    0.052,
+    0.12,
+    0.115,
+    0.075,
+    0.291,
+    0.108,
+    0.12,
+    0.091,
+    0.172,
+    0.203,
+    0.219,
+    0.234,
+    0.154,
+    0.012,
+    0.074,
+    0.066,
     0.114,
-    0.174
+    0.169
    ],
    "ods": [
     {
      "n": 4,
-     "sim": 0.299,
-     "peso": 1.0
+     "sim": 0.291,
+     "peso": 0.554
+    },
+    {
+     "n": 11,
+     "sim": 0.234,
+     "peso": 0.446
     }
    ],
    "fraca": false
@@ -2160,28 +2165,28 @@
    "ppg_codigo": "PPGICH",
    "titulo": "Crítica, interpretação e história das formas da arte",
    "sims": [
-    0.043,
-    0.057,
-    0.082,
-    0.14,
-    0.062,
-    0.095,
-    0.042,
-    0.182,
-    0.11,
-    0.145,
-    0.177,
+    0.04,
+    0.055,
+    0.078,
+    0.142,
+    0.065,
+    0.092,
+    0.041,
+    0.178,
+    0.111,
+    0.149,
+    0.176,
     0.098,
-    -0.02,
+    -0.017,
     0.098,
-    0.161,
-    0.156,
-    -0.018
+    0.157,
+    0.155,
+    -0.017
    ],
    "ods": [
     {
      "n": 8,
-     "sim": 0.182,
+     "sim": 0.178,
      "peso": 1.0
     }
    ],
@@ -2191,28 +2196,28 @@
    "ppg_codigo": "PPGICH",
    "titulo": "Espaços, memórias e configurações sociais",
    "sims": [
-    0.127,
-    0.02,
-    0.037,
-    0.121,
-    0.219,
-    0.082,
-    0.002,
-    0.043,
-    0.109,
-    0.36,
-    0.23,
-    0.051,
-    0.043,
-    0.104,
-    0.062,
-    0.16,
-    0.026
+    0.132,
+    0.023,
+    0.034,
+    0.103,
+    0.195,
+    0.087,
+    -0.007,
+    0.039,
+    0.108,
+    0.357,
+    0.229,
+    0.041,
+    0.029,
+    0.1,
+    0.058,
+    0.153,
+    0.011
    ],
    "ods": [
     {
      "n": 10,
-     "sim": 0.36,
+     "sim": 0.357,
      "peso": 1.0
     }
    ],
@@ -2331,27 +2336,27 @@
    "titulo": "Linguagem, Discurso e Práticas Sociais",
    "sims": [
     0.1,
-    0.056,
+    0.058,
     0.079,
-    0.139,
-    0.084,
-    0.104,
+    0.142,
+    0.082,
+    0.102,
     0.075,
     0.069,
-    0.072,
+    0.071,
     0.108,
-    0.12,
-    0.065,
-    0.08,
-    0.159,
-    0.139,
+    0.118,
+    0.064,
+    0.078,
+    0.157,
+    0.136,
     0.098,
     0.072
    ],
    "ods": [
     {
      "n": 14,
-     "sim": 0.159,
+     "sim": 0.157,
      "peso": 1.0
     }
    ],
@@ -2361,28 +2366,28 @@
    "ppg_codigo": "PPGLA",
    "titulo": "Teoria, Crítica e Processos de Criação",
    "sims": [
-    0.04,
-    0.022,
-    0.049,
-    0.085,
-    0.094,
-    0.049,
-    -0.016,
+    0.041,
+    0.014,
+    0.042,
+    0.079,
+    0.081,
+    0.048,
+    -0.01,
     0.131,
-    0.112,
-    0.076,
-    0.074,
-    0.125,
-    0.033,
-    0.063,
-    0.102,
-    0.132,
-    0.074
+    0.128,
+    0.069,
+    0.086,
+    0.134,
+    0.03,
+    0.059,
+    0.093,
+    0.128,
+    0.083
    ],
    "ods": [
     {
-     "n": 16,
-     "sim": 0.132,
+     "n": 12,
+     "sim": 0.134,
      "peso": 1.0
     }
    ],
@@ -2423,28 +2428,28 @@
    "ppg_codigo": "PPGMBT",
    "titulo": "Bioprospecção, Bioprocessos e Bioprodutos",
    "sims": [
-    0.042,
-    0.173,
-    0.072,
-    -0.03,
+    0.041,
+    0.166,
     0.07,
-    0.24,
-    0.23,
-    0.139,
+    -0.03,
+    0.072,
+    0.237,
     0.224,
-    0.106,
+    0.139,
+    0.216,
+    0.116,
     0.086,
-    0.331,
-    0.163,
-    0.356,
-    0.47,
-    -0.019,
-    0.204
+    0.325,
+    0.16,
+    0.362,
+    0.482,
+    -0.023,
+    0.201
    ],
    "ods": [
     {
      "n": 15,
-     "sim": 0.47,
+     "sim": 0.482,
      "peso": 1.0
     }
    ],
@@ -2454,28 +2459,28 @@
    "ppg_codigo": "PPGMBT",
    "titulo": "Biodiversidade: Conhecimento, Conservação e Uso Sustentável",
    "sims": [
-    0.2,
-    0.24,
-    0.185,
-    0.148,
-    0.085,
-    0.297,
-    0.322,
-    0.246,
+    0.202,
+    0.245,
+    0.186,
+    0.149,
+    0.086,
+    0.3,
+    0.324,
+    0.25,
     0.332,
-    0.193,
-    0.377,
-    0.405,
-    0.247,
-    0.322,
-    0.491,
-    0.077,
-    0.315
+    0.198,
+    0.382,
+    0.411,
+    0.248,
+    0.323,
+    0.492,
+    0.078,
+    0.316
    ],
    "ods": [
     {
      "n": 15,
-     "sim": 0.491,
+     "sim": 0.492,
      "peso": 1.0
     }
    ],
@@ -2665,28 +2670,28 @@
    "ppg_codigo": "PPGMT",
    "titulo": "Estudos pré-clínicos, clínicos e de validação de tecnologias para prevenção, diagnóstico e terapêutica das doenças tropicais e infecciosas (DTIs)",
    "sims": [
-    0.075,
-    0.093,
-    0.318,
-    0.016,
-    -0.03,
-    0.093,
-    -0.007,
-    -0.046,
-    0.026,
-    -0.015,
-    0.006,
-    0.054,
-    0.039,
-    0.007,
-    0.108,
-    -0.043,
-    0.133
+    0.079,
+    0.092,
+    0.328,
+    0.018,
+    -0.029,
+    0.096,
+    -0.004,
+    -0.049,
+    0.017,
+    -0.021,
+    0.011,
+    0.046,
+    0.049,
+    0.022,
+    0.121,
+    -0.038,
+    0.13
    ],
    "ods": [
     {
      "n": 3,
-     "sim": 0.318,
+     "sim": 0.328,
      "peso": 1.0
     }
    ],
@@ -2696,28 +2701,28 @@
    "ppg_codigo": "PPGMT",
    "titulo": "Estudos sobre a carga, prognóstico e identificação de marcadores genéticos, imunológicos, sociais, culturais, e econômicos das doenças tropicais e infecciosas (DTIs)",
    "sims": [
-    0.187,
-    0.16,
-    0.497,
-    0.051,
-    0.038,
-    0.143,
-    0.024,
-    0.05,
-    -0.028,
-    0.195,
-    0.108,
-    0.085,
-    0.107,
-    0.108,
     0.194,
-    0.014,
-    0.084
+    0.168,
+    0.485,
+    0.037,
+    0.029,
+    0.132,
+    0.024,
+    0.052,
+    -0.018,
+    0.189,
+    0.101,
+    0.07,
+    0.101,
+    0.099,
+    0.184,
+    0.008,
+    0.086
    ],
    "ods": [
     {
      "n": 3,
-     "sim": 0.497,
+     "sim": 0.485,
      "peso": 1.0
     }
    ],
@@ -2727,34 +2732,29 @@
    "ppg_codigo": "PPGMT",
    "titulo": "Estudos sobre a interação entre os diferentes componentes dos ciclos das doenças tropicais e infecciosas (DTIs), incluindo humanos, animais, patógenos e meio ambiente.",
    "sims": [
-    0.139,
+    0.14,
     0.187,
-    0.422,
-    0.039,
-    0.142,
-    0.25,
-    0.075,
-    0.082,
-    0.022,
-    0.181,
-    0.164,
-    0.171,
-    0.27,
-    0.282,
-    0.461,
+    0.412,
+    0.045,
+    0.143,
+    0.257,
+    0.081,
+    0.081,
+    0.028,
+    0.177,
+    0.172,
+    0.179,
+    0.266,
+    0.286,
+    0.472,
     0.067,
-    0.124
+    0.122
    ],
    "ods": [
     {
      "n": 15,
-     "sim": 0.461,
-     "peso": 0.522
-    },
-    {
-     "n": 3,
-     "sim": 0.422,
-     "peso": 0.478
+     "sim": 0.472,
+     "peso": 1.0
     }
    ],
    "fraca": false
@@ -2825,22 +2825,22 @@
    "ppg_codigo": "PPGMT",
    "titulo": "Agravos inusitados e doenças infecciosas emergentes e re",
    "sims": [
-    0.11,
-    0.083,
+    0.113,
+    0.09,
     0.409,
-    -0.039,
-    -0.009,
-    0.129,
-    0.015,
-    0.063,
-    0.042,
-    0.011,
-    0.028,
-    -0.046,
-    0.042,
-    0.068,
-    0.032,
-    0.048,
+    -0.044,
+    -0.016,
+    0.124,
+    0.017,
+    0.073,
+    0.058,
+    0.02,
+    0.041,
+    -0.036,
+    0.052,
+    0.067,
+    0.05,
+    0.055,
     0.076
    ],
    "ods": [
@@ -3078,28 +3078,28 @@
    "ppg_codigo": "PPGMT",
    "titulo": "Doenças de transmissão por vetores",
    "sims": [
-    0.125,
-    0.178,
-    0.318,
-    0.027,
-    -0.023,
+    0.119,
+    0.102,
+    0.265,
     0.049,
-    -0.015,
-    0.061,
-    0.016,
-    0.057,
-    0.014,
-    -0.03,
-    0.024,
-    -0.008,
-    0.087,
-    -0.008,
-    0.011
+    -0.051,
+    0.027,
+    -0.047,
+    0.027,
+    0.101,
+    0.068,
+    0.026,
+    -0.099,
+    0.01,
+    -0.055,
+    0.031,
+    -0.014,
+    0.036
    ],
    "ods": [
     {
      "n": 3,
-     "sim": 0.318,
+     "sim": 0.265,
      "peso": 1.0
     }
    ],
@@ -3551,7 +3551,7 @@
     0.118,
     0.027,
     0.098,
-    0.086,
+    0.087,
     0.119,
     0.11,
     0.112,
@@ -3574,28 +3574,28 @@
    "ppg_codigo": "PPGMUS",
    "titulo": "INTERPRETAÇÃO MUSICAL E PRÁTICAS DA PERFORMANCE",
    "sims": [
-    -0.012,
-    -0.015,
-    -0.041,
-    0.132,
-    0.082,
-    -0.006,
-    -0.039,
-    0.058,
-    -0.045,
-    0.101,
-    0.05,
-    0.079,
-    0.021,
+    -0.018,
+    -0.019,
+    -0.058,
+    0.108,
     0.069,
-    0.062,
-    0.083,
-    0.012
+    -0.012,
+    -0.031,
+    0.061,
+    -0.035,
+    0.092,
+    0.047,
+    0.078,
+    0.021,
+    0.067,
+    0.063,
+    0.091,
+    0.003
    ],
    "ods": [
     {
      "n": 4,
-     "sim": 0.132,
+     "sim": 0.108,
      "peso": 1.0
     }
    ],
@@ -3636,28 +3636,28 @@
    "ppg_codigo": "PPGSC",
    "titulo": "SAÚDE COLETIVA",
    "sims": [
-    0.181,
-    0.196,
-    0.434,
-    0.127,
-    0.145,
-    0.236,
-    0.158,
-    0.106,
-    0.113,
-    0.148,
-    0.235,
-    0.148,
-    0.136,
-    0.114,
-    0.158,
-    0.197,
-    0.231
+    0.186,
+    0.191,
+    0.458,
+    0.154,
+    0.153,
+    0.252,
+    0.172,
+    0.107,
+    0.112,
+    0.138,
+    0.252,
+    0.165,
+    0.14,
+    0.109,
+    0.144,
+    0.234,
+    0.209
    ],
    "ods": [
     {
      "n": 3,
-     "sim": 0.434,
+     "sim": 0.458,
      "peso": 1.0
     }
    ],
@@ -3806,34 +3806,29 @@
    "ppg_codigo": "PPGSP",
    "titulo": "Políticas e Gestão Em Segurança Pública",
    "sims": [
-    0.125,
+    0.147,
     0.067,
-    0.186,
-    0.102,
-    0.132,
-    0.246,
-    0.07,
-    0.029,
-    0.188,
-    0.004,
-    0.326,
-    0.231,
-    0.202,
-    0.053,
-    0.124,
-    0.366,
-    0.158
+    0.161,
+    0.079,
+    0.143,
+    0.216,
+    0.082,
+    0.019,
+    0.193,
+    -0.009,
+    0.275,
+    0.183,
+    0.182,
+    0.035,
+    0.099,
+    0.386,
+    0.16
    ],
    "ods": [
     {
      "n": 16,
-     "sim": 0.366,
-     "peso": 0.528
-    },
-    {
-     "n": 11,
-     "sim": 0.326,
-     "peso": 0.472
+     "sim": 0.386,
+     "peso": 1.0
     }
    ],
    "fraca": false
@@ -4172,28 +4167,28 @@
    "ppg_codigo": "PROFEDUCATEC",
    "titulo": "Formação de professores e tecnologias para a Educação Básica.",
    "sims": [
-    0.194,
-    0.254,
-    0.059,
-    0.413,
-    0.118,
-    0.062,
-    0.084,
+    0.193,
+    0.248,
+    0.051,
+    0.445,
     0.124,
-    0.189,
-    0.117,
-    -0.001,
-    0.059,
-    0.068,
-    0.014,
+    0.072,
+    0.098,
+    0.105,
+    0.149,
+    0.131,
+    0.004,
+    0.034,
+    0.085,
+    0.039,
     0.079,
-    0.046,
-    0.162
+    0.027,
+    0.155
    ],
    "ods": [
     {
      "n": 4,
-     "sim": 0.413,
+     "sim": 0.445,
      "peso": 1.0
     }
    ],
@@ -4296,33 +4291,33 @@
    "ppg_codigo": "PROFNIT",
    "titulo": "Propriedade Intelectual, Transferência de Tecnologia e Inovação",
    "sims": [
-    0.021,
+    0.02,
     0.04,
     0.058,
-    0.117,
-    0.062,
-    0.086,
-    0.091,
-    0.126,
-    0.465,
-    0.007,
-    0.087,
-    0.22,
-    0.058,
+    0.116,
+    0.06,
+    0.085,
     0.09,
-    0.14,
-    0.217,
-    0.429
+    0.126,
+    0.467,
+    0.005,
+    0.088,
+    0.219,
+    0.06,
+    0.09,
+    0.142,
+    0.213,
+    0.431
    ],
    "ods": [
     {
      "n": 9,
-     "sim": 0.465,
+     "sim": 0.467,
      "peso": 0.52
     },
     {
      "n": 17,
-     "sim": 0.429,
+     "sim": 0.431,
      "peso": 0.48
     }
    ],
@@ -4332,34 +4327,29 @@
    "ppg_codigo": "PROFNIT",
    "titulo": "Empreendedorismo de Base Tecnológica",
    "sims": [
-    0.11,
-    0.188,
-    0.009,
-    0.068,
+    0.111,
+    0.185,
+    -0.002,
+    0.066,
     0.043,
-    0.139,
-    0.203,
-    0.298,
+    0.127,
+    0.195,
+    0.296,
     0.403,
-    0.025,
-    0.158,
-    0.255,
-    0.11,
-    0.115,
-    0.137,
-    -0.004,
-    0.362
+    0.02,
+    0.15,
+    0.264,
+    0.099,
+    0.104,
+    0.131,
+    0.007,
+    0.342
    ],
    "ods": [
     {
      "n": 9,
      "sim": 0.403,
-     "peso": 0.527
-    },
-    {
-     "n": 17,
-     "sim": 0.362,
-     "peso": 0.473
+     "peso": 1.0
     }
    ],
    "fraca": false
@@ -4368,39 +4358,34 @@
    "ppg_codigo": "PROFNIT",
    "titulo": "Políticas Públicas para a Inovação",
    "sims": [
-    0.101,
-    0.201,
-    0.163,
-    0.091,
-    0.13,
-    0.265,
-    0.291,
-    0.193,
-    0.404,
-    0.019,
-    0.354,
-    0.352,
-    0.246,
-    0.122,
-    0.138,
-    0.328,
-    0.41
+    0.104,
+    0.199,
+    0.161,
+    0.09,
+    0.126,
+    0.256,
+    0.276,
+    0.195,
+    0.398,
+    0.021,
+    0.346,
+    0.339,
+    0.237,
+    0.113,
+    0.125,
+    0.338,
+    0.408
    ],
    "ods": [
     {
      "n": 17,
-     "sim": 0.41,
-     "peso": 0.351
+     "sim": 0.408,
+     "peso": 0.507
     },
     {
      "n": 9,
-     "sim": 0.404,
-     "peso": 0.346
-    },
-    {
-     "n": 11,
-     "sim": 0.354,
-     "peso": 0.303
+     "sim": 0.398,
+     "peso": 0.493
     }
    ],
    "fraca": false
@@ -4548,28 +4533,28 @@
    "ppg_codigo": "PROFSAÚDE",
    "titulo": "Educação e saúde:",
    "sims": [
-    0.104,
-    0.216,
-    0.349,
-    0.494,
-    0.096,
-    0.162,
+    0.118,
+    0.221,
+    0.35,
+    0.516,
+    0.103,
+    0.164,
+    0.071,
+    0.115,
+    0.029,
+    0.076,
+    0.12,
     0.069,
-    0.105,
-    0.017,
-    0.063,
-    0.114,
-    0.064,
-    0.079,
-    0.068,
-    0.079,
-    0.07,
-    0.14
+    0.081,
+    0.074,
+    0.081,
+    0.074,
+    0.155
    ],
    "ods": [
     {
      "n": 4,
-     "sim": 0.494,
+     "sim": 0.516,
      "peso": 1.0
     }
    ],
@@ -5116,29 +5101,34 @@
    "ppg_codigo": "Rede BIONORTE",
    "titulo": "Conhecimento da Biodiversidade",
    "sims": [
-    0.109,
-    0.183,
-    0.221,
-    0.088,
-    0.078,
-    0.206,
-    0.153,
-    0.122,
+    0.111,
+    0.2,
+    0.212,
+    0.075,
+    0.081,
+    0.212,
+    0.155,
+    0.112,
     0.143,
     0.163,
-    0.222,
-    0.212,
-    0.244,
+    0.209,
+    0.206,
+    0.259,
     0.409,
-    0.492,
-    0.067,
-    0.226
+    0.468,
+    0.059,
+    0.244
    ],
    "ods": [
     {
      "n": 15,
-     "sim": 0.492,
-     "peso": 1.0
+     "sim": 0.468,
+     "peso": 0.534
+    },
+    {
+     "n": 14,
+     "sim": 0.409,
+     "peso": 0.466
     }
    ],
    "fraca": false
@@ -5178,28 +5168,28 @@
    "ppg_codigo": "Rede PROFMAT",
    "titulo": "Matemática na Educação Básica e suas Tecnologias",
    "sims": [
-    0.129,
-    0.094,
+    0.133,
+    0.09,
+    0.032,
+    0.229,
     0.027,
-    0.227,
-    0.019,
-    0.08,
-    -0.0,
-    0.027,
-    0.098,
-    0.043,
-    -0.031,
-    -0.026,
-    0.042,
-    0.057,
-    0.066,
-    0.008,
-    -0.021
+    0.083,
+    0.001,
+    0.031,
+    0.1,
+    0.046,
+    -0.025,
+    -0.025,
+    0.039,
+    0.056,
+    0.067,
+    0.014,
+    -0.025
    ],
    "ods": [
     {
      "n": 4,
-     "sim": 0.227,
+     "sim": 0.229,
      "peso": 1.0
     }
    ],
@@ -5241,33 +5231,33 @@
    "titulo": "Divulgação e Popularização da Matemática da Educação Básica",
    "sims": [
     0.029,
-    0.104,
-    0.019,
-    0.222,
-    0.053,
-    0.053,
-    0.026,
-    0.061,
+    0.103,
+    0.017,
+    0.218,
+    0.052,
+    0.052,
+    0.027,
+    0.062,
     0.23,
-    0.042,
-    0.047,
-    0.022,
+    0.041,
     0.046,
-    0.102,
+    0.023,
+    0.045,
     0.1,
+    0.099,
     0.026,
-    0.135
+    0.136
    ],
    "ods": [
     {
      "n": 9,
      "sim": 0.23,
-     "peso": 0.509
+     "peso": 0.513
     },
     {
      "n": 4,
-     "sim": 0.222,
-     "peso": 0.491
+     "sim": 0.218,
+     "peso": 0.487
     }
    ],
    "fraca": false
@@ -5556,10 +5546,6 @@
      "pesquisadores": 1,
      "matches": 2
     },
-    "11": {
-     "pesquisadores": 1,
-     "matches": 1
-    },
     "6": {
      "pesquisadores": 1,
      "matches": 2
@@ -5573,6 +5559,10 @@
     "15": {
      "pesquisadores": 6,
      "matches": 9
+    },
+    "14": {
+     "pesquisadores": 1,
+     "matches": 1
     }
    }
   },
@@ -5593,6 +5583,10 @@
     "15": {
      "pesquisadores": 5,
      "matches": 6
+    },
+    "14": {
+     "pesquisadores": 1,
+     "matches": 1
     }
    }
   },
@@ -5613,6 +5607,10 @@
      "matches": 1
     },
     "17": {
+     "pesquisadores": 1,
+     "matches": 1
+    },
+    "14": {
      "pesquisadores": 1,
      "matches": 1
     }
@@ -6313,8 +6311,8 @@
    "n_pesquisadores": 9,
    "ods": {
     "3": {
-     "pesquisadores": 5,
-     "matches": 5
+     "pesquisadores": 4,
+     "matches": 4
     },
     "6": {
      "pesquisadores": 4,
@@ -6325,10 +6323,6 @@
      "matches": 1
     },
     "9": {
-     "pesquisadores": 3,
-     "matches": 3
-    },
-    "17": {
      "pesquisadores": 3,
      "matches": 3
     },
@@ -6717,8 +6711,8 @@
      "matches": 1
     },
     "14": {
-     "pesquisadores": 1,
-     "matches": 1
+     "pesquisadores": 2,
+     "matches": 2
     },
     "15": {
      "pesquisadores": 2,
@@ -6903,10 +6897,6 @@
     "9": {
      "pesquisadores": 1,
      "matches": 1
-    },
-    "17": {
-     "pesquisadores": 1,
-     "matches": 1
     }
    }
   },
@@ -6947,6 +6937,10 @@
     "4": {
      "pesquisadores": 1,
      "matches": 1
+    },
+    "11": {
+     "pesquisadores": 1,
+     "matches": 1
     }
    }
   },
@@ -6975,8 +6969,8 @@
    "n_pesquisadores": 4,
    "ods": {
     "3": {
-     "pesquisadores": 4,
-     "matches": 4
+     "pesquisadores": 2,
+     "matches": 2
     },
     "15": {
      "pesquisadores": 2,
@@ -6993,8 +6987,8 @@
      "matches": 4
     },
     "3": {
-     "pesquisadores": 5,
-     "matches": 5
+     "pesquisadores": 1,
+     "matches": 1
     }
    }
   },
@@ -7005,10 +6999,6 @@
     "15": {
      "pesquisadores": 1,
      "matches": 1
-    },
-    "3": {
-     "pesquisadores": 1,
-     "matches": 1
     }
    }
   },
@@ -7017,10 +7007,6 @@
    "n_pesquisadores": 3,
    "ods": {
     "15": {
-     "pesquisadores": 3,
-     "matches": 3
-    },
-    "3": {
      "pesquisadores": 3,
      "matches": 3
     }
@@ -7269,8 +7255,8 @@
      "matches": 2
     },
     "17": {
-     "pesquisadores": 4,
-     "matches": 4
+     "pesquisadores": 2,
+     "matches": 2
     }
    }
   },
@@ -7335,10 +7321,6 @@
     "17": {
      "pesquisadores": 5,
      "matches": 8
-    },
-    "11": {
-     "pesquisadores": 5,
-     "matches": 5
     }
    }
   },
@@ -7349,10 +7331,6 @@
     "9": {
      "pesquisadores": 2,
      "matches": 2
-    },
-    "17": {
-     "pesquisadores": 2,
-     "matches": 2
     }
    }
   },
@@ -7361,10 +7339,6 @@
    "n_pesquisadores": 1,
    "ods": {
     "9": {
-     "pesquisadores": 1,
-     "matches": 1
-    },
-    "17": {
      "pesquisadores": 1,
      "matches": 1
     }
@@ -7379,10 +7353,6 @@
      "matches": 1
     },
     "9": {
-     "pesquisadores": 1,
-     "matches": 1
-    },
-    "11": {
      "pesquisadores": 1,
      "matches": 1
     }
@@ -7537,6 +7507,10 @@
     "15": {
      "pesquisadores": 1,
      "matches": 1
+    },
+    "14": {
+     "pesquisadores": 1,
+     "matches": 1
     }
    }
   },
@@ -7545,6 +7519,10 @@
    "n_pesquisadores": 1,
    "ods": {
     "15": {
+     "pesquisadores": 1,
+     "matches": 1
+    },
+    "14": {
      "pesquisadores": 1,
      "matches": 1
     }
@@ -7603,8 +7581,8 @@
      "matches": 8
     },
     "3": {
-     "pesquisadores": 37,
-     "matches": 38
+     "pesquisadores": 35,
+     "matches": 36
     },
     "12": {
      "pesquisadores": 2,
@@ -7623,12 +7601,8 @@
      "matches": 6
     },
     "17": {
-     "pesquisadores": 6,
-     "matches": 6
-    },
-    "11": {
-     "pesquisadores": 1,
-     "matches": 1
+     "pesquisadores": 5,
+     "matches": 5
     },
     "6": {
      "pesquisadores": 1,
@@ -7670,10 +7644,6 @@
      "pesquisadores": 19,
      "matches": 21
     },
-    "3": {
-     "pesquisadores": 2,
-     "matches": 2
-    },
     "4": {
      "pesquisadores": 14,
      "matches": 14
@@ -7689,6 +7659,10 @@
     "6": {
      "pesquisadores": 2,
      "matches": 6
+    },
+    "14": {
+     "pesquisadores": 8,
+     "matches": 8
     }
    }
   },
@@ -7705,8 +7679,8 @@
      "matches": 28
     },
     "3": {
-     "pesquisadores": 10,
-     "matches": 10
+     "pesquisadores": 8,
+     "matches": 8
     },
     "6": {
      "pesquisadores": 8,
@@ -7717,8 +7691,8 @@
      "matches": 2
     },
     "14": {
-     "pesquisadores": 2,
-     "matches": 2
+     "pesquisadores": 3,
+     "matches": 3
     },
     "4": {
      "pesquisadores": 21,
@@ -7732,13 +7706,9 @@
      "pesquisadores": 1,
      "matches": 1
     },
-    "11": {
-     "pesquisadores": 1,
-     "matches": 1
-    },
     "17": {
-     "pesquisadores": 7,
-     "matches": 7
+     "pesquisadores": 5,
+     "matches": 5
     }
    }
   },
@@ -7755,8 +7725,8 @@
      "matches": 9
     },
     "3": {
-     "pesquisadores": 15,
-     "matches": 15
+     "pesquisadores": 13,
+     "matches": 13
     },
     "6": {
      "pesquisadores": 9,
@@ -7767,8 +7737,8 @@
      "matches": 2
     },
     "14": {
-     "pesquisadores": 3,
-     "matches": 3
+     "pesquisadores": 5,
+     "matches": 5
     },
     "4": {
      "pesquisadores": 24,
@@ -7779,8 +7749,8 @@
      "matches": 8
     },
     "17": {
-     "pesquisadores": 8,
-     "matches": 8
+     "pesquisadores": 5,
+     "matches": 5
     }
    }
   },
@@ -7815,12 +7785,12 @@
      "matches": 16
     },
     "14": {
-     "pesquisadores": 14,
-     "matches": 14
+     "pesquisadores": 15,
+     "matches": 15
     },
     "3": {
-     "pesquisadores": 38,
-     "matches": 40
+     "pesquisadores": 33,
+     "matches": 34
     },
     "12": {
      "pesquisadores": 1,
@@ -7835,12 +7805,8 @@
      "matches": 14
     },
     "17": {
-     "pesquisadores": 12,
-     "matches": 12
-    },
-    "11": {
-     "pesquisadores": 1,
-     "matches": 1
+     "pesquisadores": 8,
+     "matches": 8
     },
     "6": {
      "pesquisadores": 9,
@@ -7861,12 +7827,12 @@
      "matches": 20
     },
     "14": {
-     "pesquisadores": 9,
-     "matches": 9
+     "pesquisadores": 10,
+     "matches": 10
     },
     "3": {
-     "pesquisadores": 20,
-     "matches": 20
+     "pesquisadores": 17,
+     "matches": 17
     },
     "6": {
      "pesquisadores": 2,
@@ -7885,8 +7851,8 @@
      "matches": 13
     },
     "17": {
-     "pesquisadores": 13,
-     "matches": 13
+     "pesquisadores": 10,
+     "matches": 10
     }
    }
   },
@@ -7911,8 +7877,8 @@
      "matches": 25
     },
     "17": {
-     "pesquisadores": 9,
-     "matches": 10
+     "pesquisadores": 3,
+     "matches": 4
     },
     "14": {
      "pesquisadores": 1,
@@ -7957,16 +7923,16 @@
      "matches": 14
     },
     "14": {
-     "pesquisadores": 3,
-     "matches": 3
+     "pesquisadores": 5,
+     "matches": 5
     },
     "9": {
      "pesquisadores": 11,
      "matches": 11
     },
     "3": {
-     "pesquisadores": 141,
-     "matches": 159
+     "pesquisadores": 134,
+     "matches": 150
     },
     "4": {
      "pesquisadores": 19,
@@ -7985,8 +7951,8 @@
      "matches": 7
     },
     "17": {
-     "pesquisadores": 5,
-     "matches": 5
+     "pesquisadores": 3,
+     "matches": 3
     }
    }
   },
@@ -8008,7 +7974,7 @@
     },
     "3": {
      "pesquisadores": 62,
-     "matches": 78
+     "matches": 77
     },
     "4": {
      "pesquisadores": 27,
@@ -8023,12 +7989,12 @@
      "matches": 8
     },
     "14": {
-     "pesquisadores": 3,
-     "matches": 3
+     "pesquisadores": 5,
+     "matches": 5
     },
     "17": {
-     "pesquisadores": 12,
-     "matches": 15
+     "pesquisadores": 9,
+     "matches": 12
     },
     "5": {
      "pesquisadores": 1,
@@ -8049,8 +8015,8 @@
      "matches": 19
     },
     "14": {
-     "pesquisadores": 7,
-     "matches": 7
+     "pesquisadores": 22,
+     "matches": 22
     },
     "9": {
      "pesquisadores": 26,
@@ -8061,8 +8027,8 @@
      "matches": 12
     },
     "3": {
-     "pesquisadores": 78,
-     "matches": 85
+     "pesquisadores": 64,
+     "matches": 69
     },
     "12": {
      "pesquisadores": 28,
@@ -8085,12 +8051,8 @@
      "matches": 3
     },
     "17": {
-     "pesquisadores": 16,
-     "matches": 19
-    },
-    "11": {
-     "pesquisadores": 1,
-     "matches": 1
+     "pesquisadores": 14,
+     "matches": 17
     }
    }
   },
@@ -8115,8 +8077,8 @@
      "matches": 21
     },
     "3": {
-     "pesquisadores": 54,
-     "matches": 56
+     "pesquisadores": 53,
+     "matches": 55
     },
     "6": {
      "pesquisadores": 4,
@@ -8127,16 +8089,16 @@
      "matches": 5
     },
     "14": {
-     "pesquisadores": 1,
-     "matches": 1
+     "pesquisadores": 2,
+     "matches": 2
     },
     "16": {
      "pesquisadores": 1,
      "matches": 1
     },
     "17": {
-     "pesquisadores": 3,
-     "matches": 4
+     "pesquisadores": 1,
+     "matches": 2
     }
    }
   },
@@ -8161,12 +8123,12 @@
      "matches": 6
     },
     "17": {
-     "pesquisadores": 5,
-     "matches": 5
+     "pesquisadores": 4,
+     "matches": 4
     },
     "14": {
-     "pesquisadores": 3,
-     "matches": 3
+     "pesquisadores": 8,
+     "matches": 8
     },
     "4": {
      "pesquisadores": 4,
@@ -8211,8 +8173,8 @@
      "matches": 23
     },
     "3": {
-     "pesquisadores": 41,
-     "matches": 47
+     "pesquisadores": 40,
+     "matches": 46
     },
     "4": {
      "pesquisadores": 19,
@@ -8231,10 +8193,6 @@
      "matches": 1
     },
     "17": {
-     "pesquisadores": 2,
-     "matches": 2
-    },
-    "11": {
      "pesquisadores": 1,
      "matches": 1
     }
@@ -8253,16 +8211,16 @@
      "matches": 18
     },
     "14": {
-     "pesquisadores": 6,
-     "matches": 6
+     "pesquisadores": 8,
+     "matches": 8
     },
     "9": {
      "pesquisadores": 12,
      "matches": 12
     },
     "3": {
-     "pesquisadores": 57,
-     "matches": 63
+     "pesquisadores": 55,
+     "matches": 61
     },
     "4": {
      "pesquisadores": 32,
@@ -8323,20 +8281,16 @@
      "matches": 9
     },
     "3": {
-     "pesquisadores": 16,
-     "matches": 16
+     "pesquisadores": 15,
+     "matches": 15
     },
     "16": {
      "pesquisadores": 1,
      "matches": 1
     },
-    "11": {
-     "pesquisadores": 1,
-     "matches": 2
-    },
     "17": {
-     "pesquisadores": 6,
-     "matches": 7
+     "pesquisadores": 4,
+     "matches": 5
     }
    }
   },
@@ -8365,8 +8319,8 @@
      "matches": 2
     },
     "17": {
-     "pesquisadores": 2,
-     "matches": 2
+     "pesquisadores": 1,
+     "matches": 1
     },
     "6": {
      "pesquisadores": 2,
@@ -8399,8 +8353,8 @@
      "matches": 14
     },
     "17": {
-     "pesquisadores": 5,
-     "matches": 5
+     "pesquisadores": 4,
+     "matches": 4
     }
    }
   },
@@ -8465,10 +8419,6 @@
     "9": {
      "pesquisadores": 1,
      "matches": 1
-    },
-    "17": {
-     "pesquisadores": 1,
-     "matches": 1
     }
    }
   },
@@ -8499,8 +8449,8 @@
      "matches": 3
     },
     "17": {
-     "pesquisadores": 3,
-     "matches": 3
+     "pesquisadores": 1,
+     "matches": 1
     },
     "6": {
      "pesquisadores": 1,
@@ -8531,8 +8481,8 @@
      "matches": 24
     },
     "14": {
-     "pesquisadores": 11,
-     "matches": 11
+     "pesquisadores": 12,
+     "matches": 12
     },
     "9": {
      "pesquisadores": 22,
@@ -8540,7 +8490,7 @@
     },
     "3": {
      "pesquisadores": 115,
-     "matches": 152
+     "matches": 150
     },
     "4": {
      "pesquisadores": 40,
@@ -8555,8 +8505,8 @@
      "matches": 15
     },
     "17": {
-     "pesquisadores": 12,
-     "matches": 13
+     "pesquisadores": 11,
+     "matches": 12
     },
     "8": {
      "pesquisadores": 2,
@@ -8567,8 +8517,8 @@
      "matches": 5
     },
     "11": {
-     "pesquisadores": 7,
-     "matches": 7
+     "pesquisadores": 1,
+     "matches": 1
     }
    }
   },
@@ -8589,20 +8539,20 @@
      "matches": 27
     },
     "3": {
-     "pesquisadores": 101,
-     "matches": 113
+     "pesquisadores": 94,
+     "matches": 106
     },
     "6": {
      "pesquisadores": 3,
      "matches": 7
     },
     "17": {
-     "pesquisadores": 6,
-     "matches": 6
+     "pesquisadores": 5,
+     "matches": 5
     },
     "14": {
      "pesquisadores": 1,
-     "matches": 1
+     "matches": 2
     },
     "4": {
      "pesquisadores": 12,
@@ -8611,10 +8561,6 @@
     "12": {
      "pesquisadores": 6,
      "matches": 6
-    },
-    "11": {
-     "pesquisadores": 1,
-     "matches": 1
     }
    }
   },
@@ -8631,8 +8577,8 @@
      "matches": 43
     },
     "3": {
-     "pesquisadores": 29,
-     "matches": 34
+     "pesquisadores": 26,
+     "matches": 31
     },
     "4": {
      "pesquisadores": 15,
@@ -8659,8 +8605,8 @@
      "matches": 5
     },
     "11": {
-     "pesquisadores": 3,
-     "matches": 5
+     "pesquisadores": 2,
+     "matches": 2
     },
     "9": {
      "pesquisadores": 7,
@@ -8693,16 +8639,16 @@
      "matches": 41
     },
     "14": {
-     "pesquisadores": 26,
-     "matches": 26
+     "pesquisadores": 28,
+     "matches": 28
     },
     "9": {
      "pesquisadores": 34,
      "matches": 39
     },
     "3": {
-     "pesquisadores": 166,
-     "matches": 221
+     "pesquisadores": 159,
+     "matches": 214
     },
     "6": {
      "pesquisadores": 51,
@@ -8713,8 +8659,8 @@
      "matches": 6
     },
     "17": {
-     "pesquisadores": 31,
-     "matches": 36
+     "pesquisadores": 26,
+     "matches": 31
     },
     "5": {
      "pesquisadores": 4,
@@ -8731,10 +8677,6 @@
     "8": {
      "pesquisadores": 4,
      "matches": 4
-    },
-    "11": {
-     "pesquisadores": 9,
-     "matches": 9
     }
    }
   },
@@ -8767,22 +8709,18 @@
      "matches": 60
     },
     "17": {
-     "pesquisadores": 26,
-     "matches": 26
+     "pesquisadores": 22,
+     "matches": 22
     },
     "14": {
-     "pesquisadores": 3,
-     "matches": 3
+     "pesquisadores": 4,
+     "matches": 4
     },
     "5": {
      "pesquisadores": 6,
      "matches": 6
     },
     "10": {
-     "pesquisadores": 5,
-     "matches": 5
-    },
-    "11": {
      "pesquisadores": 5,
      "matches": 5
     },
@@ -8805,8 +8743,8 @@
      "matches": 28
     },
     "14": {
-     "pesquisadores": 6,
-     "matches": 6
+     "pesquisadores": 14,
+     "matches": 14
     },
     "6": {
      "pesquisadores": 13,
@@ -8821,8 +8759,8 @@
      "matches": 79
     },
     "3": {
-     "pesquisadores": 275,
-     "matches": 290
+     "pesquisadores": 260,
+     "matches": 274
     },
     "12": {
      "pesquisadores": 8,
@@ -8845,12 +8783,12 @@
      "matches": 9
     },
     "11": {
-     "pesquisadores": 9,
-     "matches": 10
+     "pesquisadores": 1,
+     "matches": 1
     },
     "17": {
-     "pesquisadores": 34,
-     "matches": 40
+     "pesquisadores": 30,
+     "matches": 36
     }
    }
   },
@@ -8872,15 +8810,15 @@
     },
     "14": {
      "pesquisadores": 16,
-     "matches": 16
+     "matches": 18
     },
     "9": {
      "pesquisadores": 52,
      "matches": 54
     },
     "3": {
-     "pesquisadores": 104,
-     "matches": 122
+     "pesquisadores": 103,
+     "matches": 119
     },
     "6": {
      "pesquisadores": 13,
@@ -8895,12 +8833,8 @@
      "matches": 13
     },
     "17": {
-     "pesquisadores": 25,
-     "matches": 27
-    },
-    "11": {
-     "pesquisadores": 5,
-     "matches": 5
+     "pesquisadores": 18,
+     "matches": 20
     }
    }
   },
@@ -8937,12 +8871,12 @@
      "matches": 10
     },
     "14": {
-     "pesquisadores": 10,
-     "matches": 10
+     "pesquisadores": 16,
+     "matches": 20
     },
     "17": {
-     "pesquisadores": 14,
-     "matches": 16
+     "pesquisadores": 13,
+     "matches": 15
     },
     "5": {
      "pesquisadores": 2,
@@ -8961,8 +8895,8 @@
      "matches": 5
     },
     "11": {
-     "pesquisadores": 5,
-     "matches": 7
+     "pesquisadores": 2,
+     "matches": 2
     }
    }
   },
@@ -8979,8 +8913,8 @@
      "matches": 11
     },
     "14": {
-     "pesquisadores": 16,
-     "matches": 16
+     "pesquisadores": 18,
+     "matches": 18
     },
     "6": {
      "pesquisadores": 6,
@@ -8991,16 +8925,16 @@
      "matches": 29
     },
     "3": {
-     "pesquisadores": 153,
-     "matches": 169
+     "pesquisadores": 152,
+     "matches": 168
     },
     "12": {
      "pesquisadores": 5,
      "matches": 5
     },
     "17": {
-     "pesquisadores": 19,
-     "matches": 23
+     "pesquisadores": 16,
+     "matches": 20
     },
     "4": {
      "pesquisadores": 39,
@@ -9017,10 +8951,6 @@
     "5": {
      "pesquisadores": 1,
      "matches": 1
-    },
-    "11": {
-     "pesquisadores": 5,
-     "matches": 5
     }
    }
   },
@@ -9045,16 +8975,16 @@
      "matches": 41
     },
     "3": {
-     "pesquisadores": 68,
-     "matches": 73
+     "pesquisadores": 63,
+     "matches": 67
     },
     "12": {
      "pesquisadores": 8,
      "matches": 8
     },
     "14": {
-     "pesquisadores": 3,
-     "matches": 3
+     "pesquisadores": 5,
+     "matches": 5
     },
     "5": {
      "pesquisadores": 1,
@@ -9065,8 +8995,8 @@
      "matches": 3
     },
     "17": {
-     "pesquisadores": 22,
-     "matches": 28
+     "pesquisadores": 11,
+     "matches": 17
     },
     "6": {
      "pesquisadores": 6,
@@ -9092,11 +9022,11 @@
     },
     "14": {
      "pesquisadores": 4,
-     "matches": 4
+     "matches": 5
     },
     "3": {
-     "pesquisadores": 91,
-     "matches": 102
+     "pesquisadores": 89,
+     "matches": 99
     },
     "6": {
      "pesquisadores": 5,
@@ -9117,10 +9047,6 @@
     "17": {
      "pesquisadores": 4,
      "matches": 4
-    },
-    "11": {
-     "pesquisadores": 1,
-     "matches": 1
     }
    }
   },
@@ -9142,7 +9068,7 @@
     },
     "3": {
      "pesquisadores": 30,
-     "matches": 34
+     "matches": 33
     },
     "12": {
      "pesquisadores": 6,
@@ -9165,12 +9091,8 @@
      "matches": 34
     },
     "17": {
-     "pesquisadores": 7,
-     "matches": 8
-    },
-    "11": {
-     "pesquisadores": 2,
-     "matches": 2
+     "pesquisadores": 6,
+     "matches": 7
     }
    }
   },
@@ -9223,16 +9145,16 @@
      "matches": 41
     },
     "3": {
-     "pesquisadores": 163,
-     "matches": 179
+     "pesquisadores": 158,
+     "matches": 174
     },
     "6": {
      "pesquisadores": 9,
      "matches": 12
     },
     "12": {
-     "pesquisadores": 10,
-     "matches": 10
+     "pesquisadores": 11,
+     "matches": 11
     },
     "5": {
      "pesquisadores": 7,
@@ -9243,16 +9165,412 @@
      "matches": 4
     },
     "16": {
-     "pesquisadores": 4,
-     "matches": 4
+     "pesquisadores": 3,
+     "matches": 3
+    },
+    "17": {
+     "pesquisadores": 10,
+     "matches": 10
+    }
+   }
+  },
+  "Tsinghua University": {
+   "pais": "China",
+   "n_pesquisadores": 331,
+   "ods": {
+    "15": {
+     "pesquisadores": 59,
+     "matches": 82
+    },
+    "13": {
+     "pesquisadores": 49,
+     "matches": 51
+    },
+    "14": {
+     "pesquisadores": 19,
+     "matches": 19
+    },
+    "9": {
+     "pesquisadores": 45,
+     "matches": 49
+    },
+    "3": {
+     "pesquisadores": 81,
+     "matches": 94
+    },
+    "12": {
+     "pesquisadores": 22,
+     "matches": 23
+    },
+    "4": {
+     "pesquisadores": 79,
+     "matches": 82
+    },
+    "5": {
+     "pesquisadores": 7,
+     "matches": 7
+    },
+    "10": {
+     "pesquisadores": 1,
+     "matches": 1
+    },
+    "16": {
+     "pesquisadores": 10,
+     "matches": 16
+    },
+    "8": {
+     "pesquisadores": 2,
+     "matches": 2
+    },
+    "11": {
+     "pesquisadores": 7,
+     "matches": 7
+    },
+    "17": {
+     "pesquisadores": 30,
+     "matches": 34
+    },
+    "6": {
+     "pesquisadores": 39,
+     "matches": 47
+    }
+   }
+  },
+  "Peking University": {
+   "pais": "China",
+   "n_pesquisadores": 415,
+   "ods": {
+    "15": {
+     "pesquisadores": 95,
+     "matches": 123
+    },
+    "13": {
+     "pesquisadores": 43,
+     "matches": 45
+    },
+    "14": {
+     "pesquisadores": 12,
+     "matches": 12
+    },
+    "9": {
+     "pesquisadores": 56,
+     "matches": 59
+    },
+    "3": {
+     "pesquisadores": 210,
+     "matches": 268
+    },
+    "12": {
+     "pesquisadores": 13,
+     "matches": 13
+    },
+    "4": {
+     "pesquisadores": 29,
+     "matches": 29
+    },
+    "5": {
+     "pesquisadores": 14,
+     "matches": 14
+    },
+    "10": {
+     "pesquisadores": 3,
+     "matches": 3
+    },
+    "16": {
+     "pesquisadores": 3,
+     "matches": 3
+    },
+    "6": {
+     "pesquisadores": 15,
+     "matches": 23
+    },
+    "17": {
+     "pesquisadores": 19,
+     "matches": 21
+    }
+   }
+  },
+  "Zhejiang University": {
+   "pais": "China",
+   "n_pesquisadores": 352,
+   "ods": {
+    "15": {
+     "pesquisadores": 54,
+     "matches": 69
+    },
+    "13": {
+     "pesquisadores": 17,
+     "matches": 17
+    },
+    "14": {
+     "pesquisadores": 23,
+     "matches": 23
+    },
+    "6": {
+     "pesquisadores": 29,
+     "matches": 44
+    },
+    "9": {
+     "pesquisadores": 64,
+     "matches": 67
+    },
+    "3": {
+     "pesquisadores": 183,
+     "matches": 218
+    },
+    "12": {
+     "pesquisadores": 10,
+     "matches": 10
+    },
+    "17": {
+     "pesquisadores": 27,
+     "matches": 30
+    },
+    "4": {
+     "pesquisadores": 35,
+     "matches": 39
+    },
+    "10": {
+     "pesquisadores": 3,
+     "matches": 3
+    },
+    "8": {
+     "pesquisadores": 2,
+     "matches": 2
+    },
+    "16": {
+     "pesquisadores": 3,
+     "matches": 3
+    }
+   }
+  },
+  "Nanjing University": {
+   "pais": "China",
+   "n_pesquisadores": 196,
+   "ods": {
+    "15": {
+     "pesquisadores": 59,
+     "matches": 67
+    },
+    "13": {
+     "pesquisadores": 34,
+     "matches": 34
+    },
+    "3": {
+     "pesquisadores": 78,
+     "matches": 88
+    },
+    "4": {
+     "pesquisadores": 15,
+     "matches": 19
+    },
+    "6": {
+     "pesquisadores": 14,
+     "matches": 14
+    },
+    "12": {
+     "pesquisadores": 9,
+     "matches": 9
+    },
+    "14": {
+     "pesquisadores": 14,
+     "matches": 14
+    },
+    "9": {
+     "pesquisadores": 17,
+     "matches": 20
+    },
+    "16": {
+     "pesquisadores": 2,
+     "matches": 2
     },
     "11": {
      "pesquisadores": 1,
      "matches": 1
     },
     "17": {
+     "pesquisadores": 7,
+     "matches": 9
+    }
+   }
+  },
+  "Hainan Medical University": {
+   "pais": "China",
+   "n_pesquisadores": 76,
+   "ods": {
+    "13": {
+     "pesquisadores": 6,
+     "matches": 6
+    },
+    "3": {
+     "pesquisadores": 68,
+     "matches": 77
+    },
+    "15": {
+     "pesquisadores": 1,
+     "matches": 1
+    },
+    "4": {
+     "pesquisadores": 1,
+     "matches": 1
+    },
+    "9": {
+     "pesquisadores": 1,
+     "matches": 1
+    },
+    "17": {
+     "pesquisadores": 1,
+     "matches": 1
+    }
+   }
+  },
+  "Sun Yat-sen University": {
+   "pais": "China",
+   "n_pesquisadores": 293,
+   "ods": {
+    "15": {
+     "pesquisadores": 41,
+     "matches": 74
+    },
+    "13": {
+     "pesquisadores": 56,
+     "matches": 58
+    },
+    "14": {
+     "pesquisadores": 21,
+     "matches": 21
+    },
+    "3": {
+     "pesquisadores": 139,
+     "matches": 160
+    },
+    "6": {
      "pesquisadores": 14,
-     "matches": 14
+     "matches": 16
+    },
+    "12": {
+     "pesquisadores": 20,
+     "matches": 20
+    },
+    "4": {
+     "pesquisadores": 41,
+     "matches": 42
+    },
+    "5": {
+     "pesquisadores": 4,
+     "matches": 4
+    },
+    "9": {
+     "pesquisadores": 28,
+     "matches": 32
+    },
+    "8": {
+     "pesquisadores": 1,
+     "matches": 1
+    },
+    "17": {
+     "pesquisadores": 24,
+     "matches": 28
+    }
+   }
+  },
+  "Hainan University": {
+   "pais": "China",
+   "n_pesquisadores": 124,
+   "ods": {
+    "15": {
+     "pesquisadores": 52,
+     "matches": 65
+    },
+    "13": {
+     "pesquisadores": 20,
+     "matches": 21
+    },
+    "9": {
+     "pesquisadores": 43,
+     "matches": 49
+    },
+    "3": {
+     "pesquisadores": 19,
+     "matches": 20
+    },
+    "4": {
+     "pesquisadores": 4,
+     "matches": 4
+    },
+    "12": {
+     "pesquisadores": 5,
+     "matches": 5
+    },
+    "14": {
+     "pesquisadores": 12,
+     "matches": 12
+    },
+    "11": {
+     "pesquisadores": 1,
+     "matches": 1
+    },
+    "16": {
+     "pesquisadores": 1,
+     "matches": 1
+    },
+    "17": {
+     "pesquisadores": 18,
+     "matches": 22
+    },
+    "6": {
+     "pesquisadores": 3,
+     "matches": 3
+    }
+   }
+  },
+  "South China Agricultural University": {
+   "pais": "China",
+   "n_pesquisadores": 103,
+   "ods": {
+    "15": {
+     "pesquisadores": 24,
+     "matches": 29
+    },
+    "13": {
+     "pesquisadores": 4,
+     "matches": 4
+    },
+    "14": {
+     "pesquisadores": 12,
+     "matches": 12
+    },
+    "9": {
+     "pesquisadores": 25,
+     "matches": 25
+    },
+    "6": {
+     "pesquisadores": 5,
+     "matches": 5
+    },
+    "3": {
+     "pesquisadores": 42,
+     "matches": 43
+    },
+    "12": {
+     "pesquisadores": 2,
+     "matches": 2
+    },
+    "16": {
+     "pesquisadores": 3,
+     "matches": 6
+    },
+    "11": {
+     "pesquisadores": 3,
+     "matches": 3
+    },
+    "4": {
+     "pesquisadores": 3,
+     "matches": 3
+    },
+    "17": {
+     "pesquisadores": 10,
+     "matches": 10
     }
    }
   }

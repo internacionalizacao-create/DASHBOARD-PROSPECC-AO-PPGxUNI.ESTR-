@@ -16,7 +16,9 @@ os arquivos de cache já populados de cada um — só adiciona chaves novas):
   Angola (Katyavala Bwila), Reino Unido (8 universidades), Singapura (NUS, NTU, SMU, SUTD, SIT, SUSS, LASALLE+NAFA=UAS, JCU, INSEAD, SP Jain),
   Itália (Sapienza, Pisa, G. d'Annunzio Chieti-Pescara, Bologna, Padova),
   Estados Unidos (Harvard, MIT, NYU, Boston University, Northeastern, Tufts, Boston College,
-  Lesley, Bunker Hill CC, Cambridge College).
+  Lesley, Bunker Hill CC, Cambridge College),
+  China (Tsinghua, Peking, Zhejiang, Nanjing, Hainan Medical, Sun Yat-sen, Hainan,
+  South China Agricultural).
 
 Uso:
     ./etl_venv_or_system_python3 etl/linha_match.py [--limit N] [--fontes ALE,GHA,...]
@@ -46,7 +48,7 @@ def _venv_python(pasta: Path) -> Path:
     return Path(sys.executable)
 
 
-REPO_ROOT = Path(__file__).resolve().parent.parent  # .../DASHBOARD PROSPECÇAO PPGxUNI.ESTR
+REPO_ROOT = Path(__file__).resolve().parent.parent  # .../FIND AN ACADEMIC PARTNER - FAAP
 DASHBOARDS_ROOT = REPO_ROOT.parents[1]  # .../PROJETOS DASHBOARDS
 
 PPGS_LINHAS_PATH = DASHBOARDS_ROOT / "DATA BASE UEA" / "PPGS_LINHAS" / "output" / "ppgs_linhas.json"
@@ -194,6 +196,22 @@ FONTES = [
      "cache": DASHBOARDS_ROOT / "WEBSCRAPING" / "ESTADOS UNIDOS" / "Cambridge College" / "cache" / "cambridgecollege_match_cache.json"},
     {"id": "USA-COLUMBIA", "pais": "Estados Unidos", "country_code": None, "institution_id": "I78577930",
      "cache": DASHBOARDS_ROOT / "WEBSCRAPING" / "ESTADOS UNIDOS" / "Columbia University" / "cache" / "columbia_match_cache.json"},
+    {"id": "CHN-TSINGHUA", "pais": "China", "country_code": None, "institution_id": "I99065089",
+     "cache": DASHBOARDS_ROOT / "WEBSCRAPING" / "CHINA" / "Tsinghua University" / "cache" / "tsinghua_match_cache.json"},
+    {"id": "CHN-PKU", "pais": "China", "country_code": None, "institution_id": "I20231570",
+     "cache": DASHBOARDS_ROOT / "WEBSCRAPING" / "CHINA" / "Peking University" / "cache" / "pku_match_cache.json"},
+    {"id": "CHN-ZJU", "pais": "China", "country_code": None, "institution_id": "I76130692",
+     "cache": DASHBOARDS_ROOT / "WEBSCRAPING" / "CHINA" / "Zhejiang University" / "cache" / "zju_match_cache.json"},
+    {"id": "CHN-NJU", "pais": "China", "country_code": None, "institution_id": "I881766915",
+     "cache": DASHBOARDS_ROOT / "WEBSCRAPING" / "CHINA" / "Nanjing University" / "cache" / "nju_match_cache.json"},
+    {"id": "CHN-HMU", "pais": "China", "country_code": None, "institution_id": "I79731167",
+     "cache": DASHBOARDS_ROOT / "WEBSCRAPING" / "CHINA" / "Hainan Medical University" / "cache" / "hainanmed_match_cache.json"},
+    {"id": "CHN-SYSU", "pais": "China", "country_code": None, "institution_id": "I157773358",
+     "cache": DASHBOARDS_ROOT / "WEBSCRAPING" / "CHINA" / "Sun Yat-sen University" / "cache" / "sysu_match_cache.json"},
+    {"id": "CHN-HAINANU", "pais": "China", "country_code": None, "institution_id": "I20942203",
+     "cache": DASHBOARDS_ROOT / "WEBSCRAPING" / "CHINA" / "Hainan University" / "cache" / "hainan_match_cache.json"},
+    {"id": "CHN-SCAU", "pais": "China", "country_code": None, "institution_id": "I101479585",
+     "cache": DASHBOARDS_ROOT / "WEBSCRAPING" / "CHINA" / "South China Agricultural University" / "cache" / "scau_match_cache.json"},
 ]
 
 
@@ -244,18 +262,31 @@ class ForeignMatcher:
             "api_key": API_KEY,
         }
         url = f"{OPENALEX_URL}?{urllib.parse.urlencode(params)}"
-        try:
-            with urllib.request.urlopen(url, timeout=15) as resp:
-                data = json.loads(resp.read().decode("utf-8"))
-        except urllib.error.HTTPError as e:
-            if e.code == 429:  # cota diária/limite de taxa do OpenAlex: aborta em vez de envenenar o cache
-                raise RuntimeError(
-                    f"OpenAlex 429 (cota esgotada ou limite de taxa; retry-after={e.headers.get('retry-after')}s). "
-                    "Nada foi gravado no cache para essa busca — rode de novo depois."
-                ) from e
-            return None
-        except (urllib.error.URLError, TimeoutError, ValueError):
-            return None
+        tentativa = 0
+        while True:
+            try:
+                with urllib.request.urlopen(url, timeout=15) as resp:
+                    data = json.loads(resp.read().decode("utf-8"))
+                break
+            except urllib.error.HTTPError as e:
+                if e.code == 429:
+                    # limite por segundo (retry-after curto): espera e tenta de novo;
+                    # cota diária esgotada (retry-after longo): aborta em vez de envenenar o cache
+                    try:
+                        espera = float(e.headers.get("retry-after") or 0)
+                    except ValueError:
+                        espera = 0
+                    tentativa += 1
+                    if espera <= 60 and tentativa <= 8:
+                        time.sleep(max(espera, 1) * tentativa)
+                        continue
+                    raise RuntimeError(
+                        f"OpenAlex 429 (cota esgotada ou limite de taxa; retry-after={e.headers.get('retry-after')}s). "
+                        "Nada foi gravado no cache para essa busca — rode de novo depois."
+                    ) from e
+                return None
+            except (urllib.error.URLError, TimeoutError, ValueError):
+                return None
         time.sleep(REQUEST_DELAY_S)
 
         out = []
