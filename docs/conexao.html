@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<script>(function(){var t=localStorage.getItem('faap-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);})();</script>
+<title>FIND AN ACADEMIC PARTNER - FAAP · Conexão</title>
+<link rel="stylesheet" href="css/style.css?v=48" />
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar__brand">
+    <img src="image/propespuea.svg" alt="PROPESP UEA" class="topbar__logo" />
+    <img src="image/logo_internacionalizacao.png" alt="Comissão de Internacionalização da Pós-Graduação" class="topbar__logo topbar__logo--intl" />
+    <div class="topbar__title">
+      <strong>FIND AN ACADEMIC PARTNER - FAAP</strong>
+      <span>Publicações da conexão</span>
+    </div>
+  </div>
+
+  <nav class="topbar__nav">
+    <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Alternar tema">
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+    </button>
+    <a href="#" class="topbar__back" id="btn-back">← Voltar</a>
+    <a href="index.html" class="topbar__link">Painel</a>
+    <a href="ods.html" class="topbar__link">ODS</a>
+    <a href="flowmap.html" class="topbar__link">Mapa de Fluxo</a>
+  </nav>
+</header>
+
+<div class="statbar" id="topbar-stats"></div>
+
+<main class="layout layout--conexao">
+  <section class="col">
+
+    <div class="panel" data-help="Ligação do Sankey: a linha de pesquisa oficial do PPG da UEA e a instituição estrangeira onde foram encontradas publicações semanticamente parecidas. A similaridade média é a mesma mostrada no card SBERT do painel.">
+      <div class="conn-head">
+        <div class="conn-head__txt">
+          <div class="panel__title">Linha de pesquisa × Instituição estrangeira</div>
+          <h1><span id="c-linha">—</span><span class="conn-x">↔</span><span id="c-inst">—</span></h1>
+          <div class="muted" id="c-sub">—</div>
+        </div>
+        <div class="conn-head__sim sbert-gauge" id="c-gauge">
+          <small>Similaridade média (SBERT)</small>
+          <div class="conn-head__score" id="c-score">—</div>
+          <div class="sbert-gauge__track">
+            <div class="sbert-band sbert-band--low" style="width:30%"></div>
+            <div class="sbert-band sbert-band--mid" style="width:20%"></div>
+            <div class="sbert-band sbert-band--high" style="width:50%"></div>
+            <div class="sbert-gauge__marker" id="c-marker" aria-hidden="true"></div>
+          </div>
+          <div class="sbert-gauge__bands">
+            <span data-band="low" style="left:15%">fraca</span>
+            <span data-band="mid" style="left:40%">moderada</span>
+            <span data-band="high" style="left:75%">alta</span>
+          </div>
+        </div>
+      </div>
+      <div class="conn-note" id="c-note" style="display:none"></div>
+    </div>
+
+    <div class="panel" data-help="Cada item é uma publicação de um pesquisador da instituição estrangeira que casou com a linha de pesquisa. O número à esquerda é a similaridade SBERT entre a linha e aquela publicação. Clique no título para abrir a publicação (DOI) ou no nome para ver o perfil do pesquisador.">
+      <div class="panel__header">
+        <span class="panel__title">Publicações que geraram a ligação</span>
+        <span class="panel__hint" id="c-list-hint"></span>
+      </div>
+      <div class="conn-tools">
+        <div class="search-box">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+          <input type="text" id="c-search" placeholder="Buscar por título, pesquisador ou instituição…" />
+        </div>
+        <select id="c-sort" aria-label="Ordenar">
+          <option value="score">Maior similaridade</option>
+          <option value="autor">Pesquisador (A–Z)</option>
+          <option value="titulo">Título (A–Z)</option>
+        </select>
+      </div>
+      <div id="c-list"></div>
+      <button type="button" class="conn-more" id="c-more" style="display:none"></button>
+    </div>
+
+  </section>
+</main>
+
+<footer class="site-credit">Powered by William Pinheiro</footer>
+
+<script src="lib/d3.v7.min.js"></script>
+<script src="js/common.js?v=47"></script>
+<script src="js/charts.js?v=47"></script>
+<script src="js/conexao.js?v=1"></script>
+</body>
+</html>

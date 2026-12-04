@@ -31,6 +31,7 @@ function buildSankeyGraph(matchSubset, opts) {
   // similaridade SBERT (linha oficial x publicação do candidato) — score já
   // vem calculado por linha_match.py, um valor por match
   const linkScoreAgg = new Map();
+  const linkMatches = new Map();   // matches de cada faixa (abre a página da conexão)
   const bump = (map, key) => map.set(key, (map.get(key) || 0) + 1);
 
   for (const m of matchSubset) {
@@ -38,6 +39,8 @@ function buildSankeyGraph(matchSubset, opts) {
     vals.forEach((v, i) => bump(nodeRealTotal, i + "::" + v));
     const linkKey = vals[0] + "|||" + vals[1];
     bump(linkMap, linkKey);
+    if (!linkMatches.has(linkKey)) linkMatches.set(linkKey, []);
+    linkMatches.get(linkKey).push(m);
     if (m.score != null) {
       const agg = linkScoreAgg.get(linkKey) || { sum: 0, n: 0 };
       agg.sum += m.score;
@@ -76,6 +79,7 @@ function buildSankeyGraph(matchSubset, opts) {
       tooltipLabel: a,
       avgSimilarity: scoreAgg ? scoreAgg.sum / scoreAgg.n : null,
       isOther,
+      matches: linkMatches.get(key) || [],
     });
   }
   links.sort((a, b) => (a.isOther === b.isOther ? 0 : a.isOther ? -1 : 1));
@@ -237,10 +241,13 @@ function renderSankey(el, matchSubset, ppgColorInfo, opts = {}) {
         `<b>${d.tooltipLabel}</b><br>${truncateLabel(d.target.name, 40)}<br>${fmt(d.realValue)} conexão(ões)` +
         (d.avgSimilarity != null
           ? `<br>Similaridade (SBERT): ${d.avgSimilarity.toFixed(2)}` + miniSimilarityHTML(d.avgSimilarity)
-          : ""));
+          : "") +
+        (opts.onLinkClick ? `<div class="tt-hint">Clique para ver as publicações</div>` : ""));
       opts.onLinkHover && opts.onLinkHover(d);
     })
-    .on("mouseleave", function () { dim(() => false, () => false); hideTooltip(); opts.onLinkHover && opts.onLinkHover(null); });
+    .on("mouseleave", function () { dim(() => false, () => false); hideTooltip(); opts.onLinkHover && opts.onLinkHover(null); })
+    .on("click", (ev, d) => { if (!opts.onLinkClick) return; hideTooltip(); opts.onLinkClick(d); });
+  if (opts.onLinkClick) linkPaths.classed("is-clickable", true);
 
   nodeSel
     .style("cursor", (d) => (isClickable(d) ? "pointer" : "default"))

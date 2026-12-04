@@ -174,6 +174,7 @@
       activeLinhaTitulos: new Set([...filters.linhaIds].map((id) => linhaById.get(id)?.titulo).filter(Boolean)),
       activeInstituicao: filters.instituicao,
       onLinkHover: updateSbertCard,
+      onLinkClick: openConexao,
     });
     updateSbertCard(null);
     renderCountryMap(document.getElementById("map-chart"), matchesForCharts);
@@ -416,6 +417,21 @@
         .tween("angulo", () => { const i = d3.interpolateNumber(de, alvo); return (t) => desenhar(i(t), ativo); });
     };
   })();
+
+  /* clique numa faixa do Sankey: abre a página com as publicações que geraram a ligação */
+  const matchIndex = new Map(linha_matches.map((m, i) => [m, i]));
+  function openConexao(link) {
+    const q = new URLSearchParams(filtersToURL(filters));
+    q.set("cl", link.linha);
+    q.set("ci", link.target.name);
+    try {
+      sessionStorage.setItem("conexao", JSON.stringify({
+        cl: link.linha, ci: link.target.name,
+        ids: (link.matches || []).map((m) => matchIndex.get(m)),
+      }));
+    } catch (e) { /* sem sessionStorage: a página refaz pelos filtros da URL */ }
+    location.href = `conexao.html?${q.toString()}`;
+  }
 
   function updateSbertCard(link) {
     const scoreEl = document.getElementById("sbert-score");
