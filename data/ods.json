@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-03",
+ "gerado_em": "2026-12-04",
  "metodo": {
   "classificador": "Sentence-BERT all-MiniLM-L6-v2 (cosseno entre linha traduzida p/ EN e descrição do ODS)",
   "min_sim": 0.2,
@@ -9571,6 +9571,382 @@
     "17": {
      "pesquisadores": 10,
      "matches": 10
+    }
+   }
+  },
+  "Hebei Normal University": {
+   "pais": "China",
+   "n_pesquisadores": 37,
+   "ods": {
+    "13": {
+     "pesquisadores": 13,
+     "matches": 13
+    },
+    "15": {
+     "pesquisadores": 13,
+     "matches": 19
+    },
+    "4": {
+     "pesquisadores": 14,
+     "matches": 15
+    },
+    "5": {
+     "pesquisadores": 1,
+     "matches": 1
+    },
+    "12": {
+     "pesquisadores": 1,
+     "matches": 1
+    },
+    "3": {
+     "pesquisadores": 3,
+     "matches": 4
+    },
+    "9": {
+     "pesquisadores": 2,
+     "matches": 2
+    },
+    "17": {
+     "pesquisadores": 1,
+     "matches": 1
+    },
+    "6": {
+     "pesquisadores": 1,
+     "matches": 1
+    }
+   }
+  },
+  "University of Rwanda": {
+   "pais": "Ruanda",
+   "n_pesquisadores": 167,
+   "ods": {
+    "15": {
+     "pesquisadores": 30,
+     "matches": 66
+    },
+    "13": {
+     "pesquisadores": 4,
+     "matches": 4
+    },
+    "3": {
+     "pesquisadores": 60,
+     "matches": 68
+    },
+    "4": {
+     "pesquisadores": 61,
+     "matches": 119
+    },
+    "12": {
+     "pesquisadores": 7,
+     "matches": 7
+    },
+    "14": {
+     "pesquisadores": 13,
+     "matches": 13
+    },
+    "5": {
+     "pesquisadores": 4,
+     "matches": 4
+    },
+    "9": {
+     "pesquisadores": 13,
+     "matches": 13
+    },
+    "17": {
+     "pesquisadores": 5,
+     "matches": 5
+    },
+    "6": {
+     "pesquisadores": 12,
+     "matches": 16
+    }
+   }
+  },
+  "Universidade Federal do Tocantins": {
+   "pais": "Brasil",
+   "n_pesquisadores": 178,
+   "ods": {
+    "15": {
+     "pesquisadores": 40,
+     "matches": 48
+    },
+    "13": {
+     "pesquisadores": 7,
+     "matches": 7
+    },
+    "4": {
+     "pesquisadores": 48,
+     "matches": 95
+    },
+    "3": {
+     "pesquisadores": 105,
+     "matches": 138
+    },
+    "12": {
+     "pesquisadores": 3,
+     "matches": 3
+    },
+    "6": {
+     "pesquisadores": 6,
+     "matches": 9
+    },
+    "9": {
+     "pesquisadores": 12,
+     "matches": 12
+    },
+    "14": {
+     "pesquisadores": 11,
+     "matches": 11
+    },
+    "17": {
+     "pesquisadores": 11,
+     "matches": 11
+    }
+   }
+  },
+  "Universidade Federal dos Vales do Jequitinhonha e Mucuri": {
+   "pais": "Brasil",
+   "n_pesquisadores": 124,
+   "ods": {
+    "15": {
+     "pesquisadores": 18,
+     "matches": 21
+    },
+    "13": {
+     "pesquisadores": 17,
+     "matches": 18
+    },
+    "3": {
+     "pesquisadores": 70,
+     "matches": 80
+    },
+    "4": {
+     "pesquisadores": 28,
+     "matches": 35
+    },
+    "12": {
+     "pesquisadores": 2,
+     "matches": 3
+    },
+    "14": {
+     "pesquisadores": 2,
+     "matches": 3
+    },
+    "5": {
+     "pesquisadores": 1,
+     "matches": 1
+    },
+    "9": {
+     "pesquisadores": 19,
+     "matches": 19
+    },
+    "17": {
+     "pesquisadores": 17,
+     "matches": 17
+    },
+    "6": {
+     "pesquisadores": 6,
+     "matches": 6
+    }
+   }
+  },
+  "Botswana University of Agriculture and Natural Resources": {
+   "pais": "Botsuana",
+   "n_pesquisadores": 25,
+   "ods": {
+    "15": {
+     "pesquisadores": 12,
+     "matches": 19
+    },
+    "13": {
+     "pesquisadores": 1,
+     "matches": 1
+    },
+    "3": {
+     "pesquisadores": 3,
+     "matches": 3
+    },
+    "4": {
+     "pesquisadores": 3,
+     "matches": 3
+    },
+    "6": {
+     "pesquisadores": 13,
+     "matches": 13
+    }
+   }
+  },
+  "University of Botswana": {
+   "pais": "Botsuana",
+   "n_pesquisadores": 107,
+   "ods": {
+    "13": {
+     "pesquisadores": 14,
+     "matches": 16
+    },
+    "15": {
+     "pesquisadores": 29,
+     "matches": 51
+    },
+    "3": {
+     "pesquisadores": 40,
+     "matches": 47
+    },
+    "4": {
+     "pesquisadores": 33,
+     "matches": 59
+    },
+    "9": {
+     "pesquisadores": 6,
+     "matches": 8
+    },
+    "12": {
+     "pesquisadores": 9,
+     "matches": 9
+    },
+    "17": {
+     "pesquisadores": 4,
+     "matches": 6
+    },
+    "6": {
+     "pesquisadores": 4,
+     "matches": 4
+    }
+   }
+  },
+  "Botswana International University of Science and Technology": {
+   "pais": "Botsuana",
+   "n_pesquisadores": 29,
+   "ods": {
+    "15": {
+     "pesquisadores": 8,
+     "matches": 9
+    },
+    "13": {
+     "pesquisadores": 3,
+     "matches": 3
+    },
+    "3": {
+     "pesquisadores": 18,
+     "matches": 18
+    },
+    "4": {
+     "pesquisadores": 4,
+     "matches": 5
+    },
+    "9": {
+     "pesquisadores": 1,
+     "matches": 1
+    },
+    "6": {
+     "pesquisadores": 1,
+     "matches": 1
+    },
+    "14": {
+     "pesquisadores": 1,
+     "matches": 1
+    }
+   }
+  },
+  "Université de Kisangani": {
+   "pais": "República Democrática do Congo",
+   "n_pesquisadores": 56,
+   "ods": {
+    "13": {
+     "pesquisadores": 2,
+     "matches": 2
+    },
+    "15": {
+     "pesquisadores": 16,
+     "matches": 23
+    },
+    "14": {
+     "pesquisadores": 1,
+     "matches": 1
+    },
+    "12": {
+     "pesquisadores": 3,
+     "matches": 3
+    },
+    "3": {
+     "pesquisadores": 37,
+     "matches": 40
+    },
+    "4": {
+     "pesquisadores": 1,
+     "matches": 4
+    }
+   }
+  },
+  "University of Lubumbashi": {
+   "pais": "República Democrática do Congo",
+   "n_pesquisadores": 75,
+   "ods": {
+    "15": {
+     "pesquisadores": 30,
+     "matches": 71
+    },
+    "13": {
+     "pesquisadores": 2,
+     "matches": 2
+    },
+    "3": {
+     "pesquisadores": 39,
+     "matches": 44
+    },
+    "6": {
+     "pesquisadores": 5,
+     "matches": 8
+    },
+    "4": {
+     "pesquisadores": 5,
+     "matches": 6
+    },
+    "5": {
+     "pesquisadores": 4,
+     "matches": 4
+    },
+    "14": {
+     "pesquisadores": 9,
+     "matches": 9
+    },
+    "12": {
+     "pesquisadores": 8,
+     "matches": 8
+    }
+   }
+  },
+  "University of Kinshasa": {
+   "pais": "República Democrática do Congo",
+   "n_pesquisadores": 184,
+   "ods": {
+    "15": {
+     "pesquisadores": 28,
+     "matches": 55
+    },
+    "13": {
+     "pesquisadores": 4,
+     "matches": 4
+    },
+    "4": {
+     "pesquisadores": 10,
+     "matches": 13
+    },
+    "3": {
+     "pesquisadores": 141,
+     "matches": 178
+    },
+    "12": {
+     "pesquisadores": 2,
+     "matches": 2
+    },
+    "14": {
+     "pesquisadores": 14,
+     "matches": 14
+    },
+    "6": {
+     "pesquisadores": 9,
+     "matches": 21
     }
    }
   }

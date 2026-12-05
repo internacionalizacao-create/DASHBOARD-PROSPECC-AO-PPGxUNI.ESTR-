@@ -14,9 +14,12 @@ universidades do Reino Unido, 11 instituições de Singapura, 5 universidades da
 Itália (Sapienza, Pisa, G. d'Annunzio Chieti-Pescara, Bologna, Padova — ver
 `WEBSCRAPING/ITALIA/README.txt`), 11 universidades dos Estados Unidos (Harvard, MIT, NYU,
 Boston University, Northeastern, Tufts, Boston College, Lesley, Bunker Hill
-CC, Cambridge College e Columbia — ver `WEBSCRAPING/ESTADOS UNIDOS/README.txt`) e 8
+CC, Cambridge College e Columbia — ver `WEBSCRAPING/ESTADOS UNIDOS/README.txt`), 9
 universidades da China (Tsinghua, Peking, Zhejiang, Nanjing, Hainan Medical,
-Sun Yat-sen, Hainan e South China Agricultural — cache em `WEBSCRAPING/CHINA/`).
+Sun Yat-sen, Hainan, South China Agricultural e Hebei Normal — cache em
+`WEBSCRAPING/CHINA/`), México (Universidad Mundial), Ruanda (University of
+Rwanda), Brasil (UFT e UFVJM), Botsuana (BUAN, University of Botswana e BIUST)
+e República Democrática do Congo (Kisangani, Lubumbashi e Kinshasa).
 
 **🔗 Site publicado:** https://willpine1992.github.io/DASHBOARD-PROSPECC-AO-PPGxUNI.ESTR/
 **🔗 Site publicado (conta de Internacionalização):** https://internacionalizacao-create.github.io/DASHBOARD-PROSPECC-AO-PPGxUNI.ESTR-/
@@ -56,7 +59,8 @@ FIND AN ACADEMIC PARTNER - FAAP/
 ├── etl/                       # pipeline Python que gera data/dashboard.json
 │   ├── linha_match.py         # match linha de pesquisa oficial × pesquisadores estrangeiros
 │   │                          #    (Alemanha + Gana + Argélia + Moçambique + África do Sul ×2 +
-│   │                          #    Angola + Reino Unido ×8 + Singapura + Itália + EUA + China ×8), via OpenAlex + rerank semântico
+│   │                          #    Angola + Reino Unido ×8 + Singapura + Itália + EUA + China ×9 +
+│   │                          #    México + Ruanda + Brasil ×2 + Botsuana ×3 + RD Congo ×3), via OpenAlex + rerank semântico
 │   │                          #    (MATCHING/rerank.py)
 │   ├── geocode.py             # geocoding via Nominatim (cache local, usado nas instituições estrangeiras)
 │   ├── export_dashboard_data.py  # gera data/dashboard.json (ppgs + professores + linha_matches)
